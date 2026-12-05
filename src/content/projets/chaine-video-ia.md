@@ -24,6 +24,11 @@ images:
     alt: Second extrait d’une séquence de motion design produite par le même pipeline
     legende: 'Un autre plan, rendu sans retouche manuelle — même grille, même accent, même rythme.'
     barre: v2-11.6.png
+video:
+  src: videos/motion-design.mp4
+  poster: images/projets/chaine-video-ia/poster.jpg
+  duree: '2 min 52'
+  legende: '« Qui je suis » — typographie animée de bout en bout, rendue par le pipeline, sans montage manuel.'
 ---
 
 ## Le contexte

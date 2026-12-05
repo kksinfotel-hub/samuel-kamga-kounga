@@ -28,6 +28,7 @@ const {
   role,
   lien,
   images,
+  video,
 } = projet.data;
 
 type Image = { src: string; alt: string; legende?: string; barre?: string };
@@ -122,6 +123,32 @@ if (secondaires.length > 0) {
       </header>
 
       {principale && <ProjectFigure {...principale} />}
+
+      {
+        video && (
+          <figure class="case-figure">
+            <div class="window">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window-title">
+                  {video.src.split('/').pop()}{video.duree ? ` — ${video.duree}` : ''}
+                </span>
+              </div>
+              <video
+                class="case-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster={video.poster ? url(video.poster) : undefined}
+              >
+                <source src={url(video.src)} type="video/mp4" />
+                Votre navigateur ne peut pas lire cette vidéo. <a href={url(video.src)}>La télécharger</a>.
+              </video>
+            </div>
+            {video.legende && <figcaption>{video.legende}</figcaption>}
+          </figure>
+        )
+      }
 
       {
         corpsHtml ? (

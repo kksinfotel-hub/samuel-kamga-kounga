@@ -37,6 +37,18 @@ const projets = defineCollection({
         })
       )
       .default([]),
+    /**
+     * Film du projet, affiché sous la capture principale (lecteur natif).
+     * `src` et `poster` sont relatifs à public/.
+     */
+    video: z
+      .object({
+        src: z.string(),
+        poster: z.string().optional(),
+        duree: z.string().optional(),
+        legende: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 
