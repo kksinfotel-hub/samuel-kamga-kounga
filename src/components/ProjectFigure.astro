@@ -1,0 +1,26 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  src: string;
+  alt: string;
+  legende?: string;
+  /** Libellé affiché dans la barre de la fenêtre. Par défaut : le nom du fichier. */
+  barre?: string;
+}
+
+const { src, alt, legende, barre } = Astro.props;
+const href = url(src);
+const etiquette = barre ?? src.split('/').pop() ?? '';
+---
+
+<figure class="case-figure">
+  <div class="window">
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="window-title">{etiquette}</span>
+    </div>
+    <img src={href} alt={alt} loading="lazy" decoding="async" />
+  </div>
+  {legende && <figcaption>{legende}</figcaption>}
+</figure>

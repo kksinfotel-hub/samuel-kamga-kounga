@@ -1,0 +1,207 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { url } from '../lib/url';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+
+const contactEmail = 'samuel.kamga@exemple.ca';
+
+const offres = [
+  {
+    num: '01',
+    titre: 'Audit & cadrage',
+    texte:
+      'Une à deux semaines pour savoir si l’IA est la bonne réponse — et à quelles conditions. On regarde les données réellement disponibles, pas celles dont on rêve.',
+    livrables: [
+      'Cartographie des données',
+      'Analyse de faisabilité',
+      'Coût d’une erreur',
+      'Recommandation argumentée',
+    ],
+  },
+  {
+    num: '02',
+    titre: 'Prototype & validation',
+    texte:
+      'Un modèle entraîné sur vos données et mesuré selon vos critères, en quelques semaines. On décide sur des faits, pas sur une démonstration.',
+    livrables: [
+      'Jeu de données constitué',
+      'Modèle et métriques',
+      'Analyse des cas limites',
+      'Démonstration utilisable',
+    ],
+  },
+  {
+    num: '03',
+    titre: 'Déploiement & transfert',
+    texte:
+      'Mise en production, intégration à vos outils, supervision des dérives. L’objectif : une équipe autonome, pas une dépendance.',
+    livrables: [
+      'Service ou API intégré',
+      'Supervision et alertes',
+      'Documentation technique',
+      'Formation de l’équipe',
+    ],
+  },
+];
+---
+
+<Base
+  title="Samuel Kamga Kounga — Consultant en intelligence artificielle"
+  description="Consultant en IA à Québec. Audit, prototype et déploiement de solutions d’intelligence artificielle pour des problèmes d’affaires concrets. Études de cas : ETL de données ouvertes, SaaS pour artisans, production vidéo automatisée."
+>
+  <div class="split">
+    <!-- ============ COLONNE GAUCHE — IDENTITÉ ============ -->
+    <aside class="identity">
+      <div class="identity-inner">
+        <img
+          class="portrait"
+          src={url('images/portrait.jpg')}
+          alt="Portrait de Samuel Kamga Kounga"
+          width="485"
+          height="485"
+          decoding="async"
+        />
+
+        <h1>Samuel Kamga Kounga</h1>
+        <p class="identity-role">Consultant en intelligence artificielle · Québec</p>
+
+        <div class="status">
+          <span class="dot"></span>
+          Disponible immédiatement · Ouvert aux sollicitations
+        </div>
+
+        <nav class="identity-links" aria-label="Contact">
+          <a href={`mailto:${contactEmail}`}>Courriel <span aria-hidden="true">→</span></a>
+          <a href="#">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/kksinfotel-hub" target="_blank" rel="noopener">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href={url('cv.pdf')}>CV (PDF) <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- ============ COLONNE DROITE — CONTENU ============ -->
+    <main class="feed" id="top">
+      <section class="intro" id="accueil">
+        <p class="tagline">De la donnée brute à <em>la décision qui compte.</em></p>
+        <p class="lead">
+          J’accompagne les organisations qui ont un problème de données et pas encore de
+          solution : audit du besoin, prototype mesuré, mise en production. Un seul
+          interlocuteur, du diagnostic au déploiement.
+        </p>
+
+        <div class="metrics" data-reveal>
+          <div class="metric"><b>03</b><span>projets &amp; produits IA livrés</span></div>
+          <div class="metric"><b>9 M+</b><span>valeurs nettoyées et analysées</span></div>
+          <div class="metric"><b>99,19 %</b><span>complétude des données après ETL</span></div>
+          <div class="metric"><b>7 min 57</b><span>vidéo motion design générée par pipeline IA</span></div>
+        </div>
+      </section>
+
+      <!-- ============ PROJETS ============ -->
+      <section id="projets">
+        <div class="sec-head" data-reveal>
+          <div>
+            <span class="eyebrow">Études de cas</span>
+            <h2>Trois problèmes d’affaires, trois solutions mesurées.</h2>
+          </div>
+          <p>
+            Chaque mission part d’une contrainte réelle : budget matériel, délai, qualité des
+            données. Je documente le problème, la démarche et l’impact — y compris ce qui n’a
+            pas fonctionné du premier coup.
+          </p>
+        </div>
+
+        <div class="projects">
+          {projets.map((projet, index) => <ProjectCard projet={projet} index={index} />)}
+        </div>
+      </section>
+
+      <!-- ============ ACCOMPAGNEMENT ============ -->
+      <section id="accompagnement">
+        <div class="sec-head" data-reveal>
+          <div>
+            <span class="eyebrow">Accompagnement</span>
+            <h2>Trois étapes, un seul interlocuteur.</h2>
+          </div>
+          <p>
+            De l’audit au déploiement. À chaque étape, vous savez ce qui est livré, ce que ça
+            engage et ce que ça change — sans jargon et sans boîte noire.
+          </p>
+        </div>
+
+        <div class="offers">
+          {offres.map((offre) => (
+            <article class="offer" data-reveal>
+              <span class="offer-num">{offre.num}</span>
+              <h3>{offre.titre}</h3>
+              <p>{offre.texte}</p>
+              <ul>
+                {offre.livrables.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ============ PARCOURS ============ -->
+      <section id="parcours">
+        <div class="sec-head" data-reveal>
+          <div>
+            <span class="eyebrow">Parcours</span>
+            <h2>Formation et terrain.</h2>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <div class="row">
+            <span class="year">2025 — aujourd’hui</span>
+            <div>
+              <h3>Accompagnement en intelligence artificielle</h3>
+              <p>Missions d’audit, de prototypage et de déploiement, du diagnostic à la mise en service.</p>
+            </div>
+            <span class="where">Indépendant</span>
+          </div>
+          <div class="row">
+            <span class="year">2025</span>
+            <div>
+              <h3>Lancement de Chantier Radar et Tourage</h3>
+              <p>Conception, développement et mise en marché de deux produits SaaS, du pipeline de données à l’offre commerciale.</p>
+            </div>
+            <span class="where">Produits propres</span>
+          </div>
+          <div class="row">
+            <span class="year">2024 — 2026</span>
+            <div>
+              <h3>Techniques en intelligence artificielle</h3>
+              <p>Formation intensive axée sur les projets : modélisation, déploiement, évaluation.</p>
+            </div>
+            <span class="where">Collège O’Sullivan, Québec</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact">
+        <div class="panel" data-reveal>
+          <span class="eyebrow">Contact</span>
+          <h2>Parlons de votre problème de données.</h2>
+          <p>
+            Un premier échange de 30 minutes, sans engagement, pour clarifier le besoin et
+            voir si l’IA est la bonne réponse. Réponse sous 48 h ouvrées.
+          </p>
+          <a class="mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </div>
+      </section>
+
+      <footer class="feed-footer">
+        <span>© {new Date().getFullYear()} Samuel Kamga Kounga — Québec</span>
+        <span>Site publié avec Astro sur GitHub Pages</span>
+      </footer>
+    </main>
+  </div>
+</Base>

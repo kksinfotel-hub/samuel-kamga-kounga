@@ -1,0 +1,99 @@
+---
+/**
+ * Motif visuel abstrait de la carte projet — remplaçable par une vraie capture.
+ * Le motif est choisi dans le frontmatter du projet (champ `visuel`).
+ */
+type Motif = 'carte' | 'documents' | 'donnees' | 'video';
+
+interface Props {
+  variant?: Motif;
+  id?: string;
+}
+
+const { variant = 'donnees', id = 'v' } = Astro.props;
+const patternId = `dots-${id}`;
+---
+
+{
+  variant === 'carte' && (
+    <svg viewBox="0 0 400 250" aria-hidden="true">
+      <defs>
+        <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity=".18" />
+        </pattern>
+      </defs>
+      <rect width="400" height="250" fill={`url(#${patternId})`} />
+      <rect x="92" y="64" width="112" height="124" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7" />
+      <rect x="222" y="92" width="86" height="80" fill="none" stroke="currentColor" stroke-width="1" opacity=".35" stroke-dasharray="5 5" />
+      <circle cx="148" cy="126" r="3" fill="currentColor" opacity=".9" />
+      <path d="M92 64h11M92 64v11M204 64h-11M204 64v11M92 188h11M92 188v-11M204 188h-11M204 188v-11" stroke="currentColor" stroke-width="1.2" opacity=".8" fill="none" />
+      <path d="M222 172h86" stroke="currentColor" stroke-width="1" opacity=".18" />
+    </svg>
+  )
+}
+
+{
+  variant === 'documents' && (
+    <svg viewBox="0 0 400 250" aria-hidden="true">
+      <rect x="70" y="48" width="122" height="156" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity=".45" />
+      <path d="M86 76h90M86 92h74M86 108h90M86 124h58M86 140h82M86 156h66" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".2" />
+      <rect x="214" y="68" width="116" height="116" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7" />
+      <rect x="228" y="88" width="74" height="6" rx="3" fill="currentColor" opacity=".55" />
+      <rect x="228" y="106" width="88" height="4" rx="2" fill="currentColor" opacity=".22" />
+      <rect x="228" y="120" width="66" height="4" rx="2" fill="currentColor" opacity=".22" />
+      <rect x="228" y="134" width="80" height="4" rx="2" fill="currentColor" opacity=".22" />
+      <path d="M192 126h16" stroke="currentColor" stroke-width="1.2" opacity=".7" />
+      <path d="M204 121l5 5-5 5" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".7" />
+    </svg>
+  )
+}
+
+{
+  variant === 'donnees' && (
+    <svg viewBox="0 0 400 250" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1" opacity=".13">
+        <path d="M70 190h260M70 150h260M70 110h260M70 70h260" />
+      </g>
+      <g fill="currentColor" opacity=".2">
+        <rect x="86" y="140" width="26" height="50" />
+        <rect x="128" y="112" width="26" height="78" />
+        <rect x="170" y="128" width="26" height="62" />
+        <rect x="212" y="88" width="26" height="102" />
+        <rect x="254" y="106" width="26" height="84" />
+        <rect x="296" y="66" width="26" height="124" />
+      </g>
+      <path d="M99 132 L141 104 L183 120 L225 76 L267 96 L309 56" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".9" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="225" cy="76" r="3" fill="currentColor" />
+    </svg>
+  )
+}
+
+{
+  variant === 'video' && (
+    <svg viewBox="0 0 400 250" aria-hidden="true">
+      {/* piste vidéo */}
+      <g fill="currentColor" opacity=".18">
+        <rect x="52" y="62" width="96" height="22" rx="2" />
+        <rect x="156" y="62" width="70" height="22" rx="2" />
+        <rect x="234" y="62" width="112" height="22" rx="2" />
+      </g>
+      <rect x="52" y="62" width="96" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity=".55" />
+      {/* piste audio */}
+      <g stroke="currentColor" stroke-width="1.5" opacity=".26" stroke-linecap="round">
+        <path d="M54 106v14M62 100v26M70 108v10M78 96v34M86 104v18M94 110v6M102 98v30M110 106v14M118 102v22M126 108v10M134 94v38M142 104v18M150 110v6M158 100v26M166 106v14M174 102v22M182 108v10M190 96v34M198 104v18M206 110v6M214 100v26M222 106v14M230 102v22M238 108v10M246 94v38M254 104v18M262 110v6M270 100v26M278 106v14M286 102v22M294 108v10M302 96v34M310 104v18M318 110v6M326 100v26" />
+      </g>
+      {/* piste sous-titres */}
+      <g fill="currentColor" opacity=".45">
+        <rect x="54" y="146" width="34" height="6" rx="3" />
+        <rect x="96" y="146" width="52" height="6" rx="3" />
+        <rect x="156" y="146" width="28" height="6" rx="3" />
+        <rect x="192" y="146" width="60" height="6" rx="3" />
+        <rect x="260" y="146" width="40" height="6" rx="3" />
+        <rect x="308" y="146" width="48" height="6" rx="3" />
+      </g>
+      {/* tête de lecture */}
+      <path d="M250 48v126" stroke="currentColor" stroke-width="1.2" opacity=".8" />
+      <path d="M244 48h12l-6 9z" fill="currentColor" opacity=".9" />
+    </svg>
+  )
+}

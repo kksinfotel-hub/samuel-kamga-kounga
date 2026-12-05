@@ -1,0 +1,21 @@
+# dépendances
+node_modules/
+.pnpm-store/
+.npm-cache/
+
+# build
+dist/
+.astro/
+
+# environnement
+.env
+.env.*
+!.env.example
+
+# système
+.DS_Store
+Thumbs.db
+*.log
+
+# captures de travail
+captures/
