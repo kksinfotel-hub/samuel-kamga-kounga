@@ -501,9 +501,10 @@ h2 {
   gap: 20px;
 }
 
+/* Capture en pleine largeur de la carte : l'illustration passe avant le texte. */
 .project {
   display: grid;
-  grid-template-columns: 40% minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -520,19 +521,22 @@ h2 {
 
 .project-media {
   position: relative;
-  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
   overflow: hidden;
-  border-right: 1px solid var(--line-soft);
+  border-right: 0;
+  border-bottom: 1px solid var(--line-soft);
   background: radial-gradient(120% 120% at 20% 0%, #121a23 0%, #090c11 62%);
 }
 
+/* `contain` : la capture est montrée entière, jamais rognée. */
 .project-media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: left center;
+  object-fit: contain;
+  object-position: center;
   display: block;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -1106,6 +1110,13 @@ footer a:hover {
   height: auto;
 }
 
+.case-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
 .case-figure figcaption {
   margin-top: 12px;
   font-family: var(--mono);
@@ -1420,7 +1431,7 @@ footer a:hover {
   .project-media {
     border-right: 0;
     border-bottom: 1px solid var(--line-soft);
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     min-height: 0;
   }
 
