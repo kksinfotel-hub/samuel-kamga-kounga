@@ -1,0 +1,160 @@
+---
+import { getCollection, render } from 'astro:content';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projets = await getCollection('projets');
+  return projets.map((projet) => ({
+    params: { slug: projet.id },
+    props: { projet },
+  }));
+}
+
+const { projet } = Astro.props as { projet: any };
+const { Content } = await render(projet);
+const {
+  titre,
+  categorie,
+  annee,
+  probleme,
+  resultat,
+  impact,
+  tags,
+  role,
+  lien,
+  images,
+} = projet.data;
+
+type Image = { src: string; alt: string; legende?: string; barre?: string };
+
+const [principale, ...secondaires] = (images ?? []) as Image[];
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Même balisage que ProjectFigure.astro, en chaîne — pour l'injection dans le corps. */
+function figureMarkup(img: Image): string {
+  const href = url(img.src);
+  const etiquette = img.barre ?? img.src.split('/').pop() ?? '';
+  const legende = img.legende ? `<figcaption>${escapeHtml(img.legende)}</figcaption>` : '';
+  return (
+    '<figure class="case-figure">' +
+    '<div class="window">' +
+    '<div class="window-bar">' +
+    '<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    `<span class="window-title">${escapeHtml(etiquette)}</span>` +
+    '</div>' +
+    `<img src="${href}" alt="${escapeHtml(img.alt)}" loading="lazy" decoding="async">` +
+    '</div>' +
+    legende +
+    '</figure>'
+  );
+}
+
+/**
+ * Les images secondaires sont insérées au fil du texte, après la première
+ * section de l'étude de cas. Si la conversion en HTML échoue, on retombe
+ * sur un rendu Astro classique avec les images regroupées en fin d'article.
+ */
+let corpsHtml: string | null = null;
+
+if (secondaires.length > 0) {
+  try {
+    const container = await AstroContainer.create();
+    const rendu = await container.renderToString(Content);
+    const sections = rendu.split(/(?=<h2)/);
+    const bloc = secondaires.map(figureMarkup).join('');
+    if (sections.length >= 3) {
+      sections.splice(2, 0, bloc);
+    } else {
+      sections.push(bloc);
+    }
+    corpsHtml = sections.join('');
+  } catch {
+    corpsHtml = null;
+  }
+}
+---
+
+<Base title={`${titre} — Samuel Kamga Kounga`} description={probleme}>
+  <Header />
+
+  <main class="case">
+    <div class="wrap">
+      <a class="back-link" href={url('/#projets')}>← Toutes les études de cas</a>
+
+      <header class="case-head">
+        <span class="eyebrow">{categorie}</span>
+        <h1>{titre}</h1>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Année</dt>
+            <dd>{annee}</dd>
+          </div>
+          <div>
+            <dt>Rôle</dt>
+            <dd>{role}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{tags.join(' · ')}</dd>
+          </div>
+        </dl>
+
+        <div class="case-summary">
+          <div class="summary-box">
+            <h3>Le problème</h3>
+            <p>{probleme}</p>
+          </div>
+          <div class="summary-box accent">
+            <h3>Le résultat</h3>
+            <p set:html={resultat} />
+          </div>
+        </div>
+
+        <p class="case-impact"><strong>Impact métier</strong> — {impact}</p>
+      </header>
+
+      {principale && <ProjectFigure {...principale} />}
+
+      {
+        corpsHtml ? (
+          <article class="prose" set:html={corpsHtml} />
+        ) : (
+          <article class="prose">
+            <Content />
+            {secondaires.map((img) => (
+              <ProjectFigure {...img} />
+            ))}
+          </article>
+        )
+      }
+
+      <div class="case-cta">
+        <h2>Un problème comparable ?</h2>
+        <p>
+          Décrivez la situation en trois lignes. Je vous réponds avec une première lecture du
+          problème et une idée de la démarche — sans engagement.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/#contact')}>Discuter de votre cas</a>
+          {
+            lien && (
+              <a class="btn btn-ghost" href={lien} target="_blank" rel="noopener">
+                Voir le projet ↗
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Base>

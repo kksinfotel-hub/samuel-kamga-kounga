@@ -1,0 +1,20 @@
+---
+import { url } from '../lib/url';
+---
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href={url('/')}>
+      <b>Samuel Kamga Kounga<i>.</i></b>
+      <span>IA appliquée — Québec</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href={url('/')}>Accueil</a>
+      <a href={url('/#projets')}>Projets</a>
+      <a href={url('/#accompagnement')}>Accompagnement</a>
+      <a href={url('/#parcours')}>Parcours</a>
+      <a class="cv" href={url('cv.pdf')}>CV</a>
+    </nav>
+  </div>
+</header>

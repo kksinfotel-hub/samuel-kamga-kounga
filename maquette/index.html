@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Samuel Kamga Kounga — Intelligence artificielle appliquée</title>
+<meta name="description" content="Portfolio de Samuel Kamga Kounga, étudiant en intelligence artificielle à Québec. Études de cas en vision par ordinateur, recherche documentaire et modélisation de données." />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --paper:#F6F2EA;
+    --paper-2:#FBF8F2;
+    --ink:#16140F;
+    --muted:#6E6759;
+    --rule:#DFD7C8;
+    --rule-2:#EAE3D5;
+    --accent:#1F4A3D;
+    --accent-soft:#E3EDE7;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --max:1160px;
+    --gutter:clamp(20px,5vw,56px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-feature-settings:"kern" 1,"liga" 1;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-0.01em}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,242,234,.86);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--rule-2);
+  }
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+  .brand{display:flex;flex-direction:column;gap:1px;text-decoration:none}
+  .brand b{font-weight:600;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+  .brand span{font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{
+    text-decoration:none;font-size:.86rem;color:var(--muted);
+    padding:4px 0;position:relative;transition:color .2s ease;
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--ink);transform:scaleX(0);transform-origin:left;
+    transition:transform .28s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav a:hover{color:var(--ink)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .nav .cv{
+    border:1px solid var(--ink);color:var(--ink);padding:7px 14px;
+    border-radius:2px;font-size:.8rem;letter-spacing:.03em;transition:background .2s ease,color .2s ease;
+  }
+  .nav .cv::after{display:none}
+  .nav .cv:hover{background:var(--ink);color:var(--paper)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(56px,9vw,104px) 0 0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr);gap:clamp(40px,6vw,80px);align-items:start}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.7}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.6rem,6.6vw,4.9rem);
+    line-height:1.02;letter-spacing:-0.025em;
+    margin:22px 0 0;max-width:15ch;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{
+    font-size:clamp(1.02rem,1.5vw,1.16rem);color:#413B31;
+    max-width:52ch;margin:26px 0 0;line-height:1.62;
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    padding:13px 22px;border-radius:2px;font-size:.9rem;letter-spacing:.01em;
+    transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+  .aside{
+    border:1px solid var(--rule);background:var(--paper-2);
+    padding:26px;margin-top:8px;border-radius:2px;
+  }
+  .status{display:flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:.04em;color:var(--accent);font-weight:500}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);position:relative;flex:none}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--accent);opacity:.16}
+  .aside dl{margin:20px 0 0;display:grid;gap:14px}
+  .aside dt{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .aside dd{margin:2px 0 0;font-size:.9rem;line-height:1.45}
+  .aside .links{display:flex;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--rule-2)}
+  .aside .links a{font-size:.82rem;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+  .aside .links a:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* ---------- metrics ---------- */
+  .metrics{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:clamp(48px,7vw,76px);
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .metric{padding:26px 0 26px 26px;border-left:1px solid var(--rule-2)}
+  .metric:first-child{border-left:0;padding-left:0}
+  .metric b{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1;display:block;letter-spacing:-.02em}
+  .metric span{display:block;margin-top:9px;font-size:.78rem;color:var(--muted);letter-spacing:.02em;line-height:1.4}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(64px,9vw,104px) 0}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:clamp(36px,5vw,54px)}
+  h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.08;
+    letter-spacing:-.02em;margin:16px 0 0;max-width:18ch;
+  }
+  .sec-head p{margin:0;color:var(--muted);font-size:.97rem;max-width:44ch;line-height:1.6}
+
+  /* ---------- project cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    display:flex;flex-direction:column;background:var(--paper-2);
+    border:1px solid var(--rule);border-radius:2px;overflow:hidden;text-decoration:none;
+    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:#CBBFA9;box-shadow:0 18px 40px -28px rgba(22,20,15,.45)}
+  .thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(155deg,#EFE8DB 0%,#E4DBC9 100%);border-bottom:1px solid var(--rule-2);overflow:hidden}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%;color:var(--accent)}
+  .thumb .tag-num{
+    position:absolute;left:14px;bottom:10px;
+    font-family:var(--serif);font-size:.82rem;letter-spacing:.12em;color:var(--accent);opacity:.65;
+  }
+  .card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .cat{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:1.28rem;line-height:1.22;letter-spacing:-.01em;margin:10px 0 0}
+  .problem{font-size:.88rem;color:var(--muted);line-height:1.55;margin:10px 0 0}
+  .result{
+    margin:16px 0 0;padding-left:12px;border-left:2px solid var(--accent);
+    font-size:.85rem;line-height:1.5;
+  }
+  .result b{font-weight:600;color:var(--accent)}
+  .tags{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 10px}
+  .tags span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#8C8474}
+  .tags span+span::before{content:"·";margin-right:10px;color:var(--rule)}
+
+  /* ---------- method ---------- */
+  .method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .step{border-top:1px solid var(--rule);padding-top:20px}
+  .step b{font-family:var(--serif);font-weight:400;font-size:.9rem;color:var(--accent);letter-spacing:.08em}
+  .step h3{font-size:.98rem;font-weight:600;margin:10px 0 8px;letter-spacing:-.005em}
+  .step p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.55}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,4vw,48px)}
+  .skill h3{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 14px}
+  .skill ul{list-style:none;margin:0;padding:0}
+  .skill li{font-size:.9rem;padding:9px 0;border-bottom:1px solid var(--rule-2)}
+  .skill li:last-child{border-bottom:0}
+
+  /* ---------- timeline ---------- */
+  .row{
+    display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:26px;
+    align-items:baseline;padding:22px 0;border-top:1px solid var(--rule);
+  }
+  .row:last-child{border-bottom:1px solid var(--rule)}
+  .row .year{font-family:var(--serif);font-size:1rem;color:var(--muted);letter-spacing:.02em}
+  .row h3{font-size:1rem;font-weight:600;margin:0}
+  .row p{margin:4px 0 0;font-size:.88rem;color:var(--muted)}
+  .row .where{font-size:.78rem;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:#F3EFE7;padding:clamp(64px,9vw,104px) 0}
+  .contact .eyebrow{color:#B9B2A3}
+  .contact .eyebrow::before{background:#8FA79B}
+  .contact h2{color:#F6F2EA;max-width:20ch;font-size:clamp(1.9rem,4.4vw,3.4rem)}
+  .contact p{color:#B9B2A3;max-width:46ch;margin:20px 0 0;font-size:.97rem}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:end}
+  .mail{
+    display:inline-block;margin-top:26px;text-decoration:none;
+    font-family:var(--serif);font-size:clamp(1.1rem,2.4vw,1.6rem);
+    color:#F6F2EA;border-bottom:1px solid #55605A;padding-bottom:6px;
+    transition:border-color .25s ease,color .25s ease;
+  }
+  .mail:hover{border-color:#F6F2EA}
+  .socials{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap}
+  .socials a{font-size:.84rem;color:#B9B2A3;text-decoration:none;transition:color .2s ease}
+  .socials a:hover{color:#F6F2EA}
+
+  /* ---------- footer ---------- */
+  footer{padding:30px 0;font-size:.8rem;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule)}
+  footer a:hover{color:var(--ink)}
+
+  /* ---------- reveal ---------- */
+  .js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js [data-reveal].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .js [data-reveal]{opacity:1;transform:none;transition:none}
+    .card{transition:none}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1040px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .aside{max-width:460px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .method-grid{grid-template-columns:repeat(2,1fr);gap:32px 28px}
+    .skills{grid-template-columns:repeat(2,1fr)}
+    .sec-head{grid-template-columns:1fr;align-items:start;gap:20px}
+  }
+  @media (max-width:760px){
+    .nav{gap:18px}
+    .nav a:not(.cv){display:none}
+    h1{max-width:20ch}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .metric:nth-child(3){border-left:0;padding-left:0}
+    .metric:nth-child(n+3){border-top:1px solid var(--rule-2)}
+    .cards{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr;gap:36px}
+    .row{grid-template-columns:1fr;gap:4px;padding:20px 0}
+    .row .where{margin-top:2px}
+    .skills{grid-template-columns:1fr 1fr;gap:28px 24px}
+  }
+  @media (max-width:480px){
+    .method-grid{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr}
+    .brand span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <b>Samuel Kamga Kounga</b>
+      <span>Intelligence artificielle appliquée</span>
+    </a>
+    <nav class="nav">
+      <a href="#projets">Projets</a>
+      <a href="#methode">Méthode</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a class="cv" href="#" title="À ajouter : cv.pdf">CV ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Québec · Intelligence artificielle appliquée</span>
+          <h1>Des modèles qui règlent <em>de vrais problèmes.</em></h1>
+          <p class="lead">
+            Étudiant en intelligence artificielle au Collège O'Sullivan, je transforme des données
+            brutes en décisions utilisables — avec des résultats mesurés, pas des démonstrations.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projets">
+              Voir les études de cas
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#">Télécharger le CV</a>
+          </div>
+        </div>
+
+        <aside class="aside" data-reveal>
+          <div class="status"><span class="dot"></span> Ouvert aux stages · Hiver 2026</div>
+          <dl>
+            <div>
+              <dt>Basé à</dt>
+              <dd>Québec, Canada</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Vision par ordinateur, recherche documentaire (RAG), modèles tabulaires</dd>
+            </div>
+            <div>
+              <dt>Recherche</dt>
+              <dd>Stage ou mandat court en IA appliquée</dd>
+            </div>
+          </dl>
+          <div class="links">
+            <a href="https://github.com/kksinfotel-hub" target="_blank" rel="noopener">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Courriel</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metrics" data-reveal>
+        <div class="metric"><b>03</b><span>études de cas détaillées</span></div>
+        <div class="metric"><b>94 %</b><span>précision — dernier modèle vision</span></div>
+        <div class="metric"><b>18 ms</b><span>inférence sur matériel embarqué</span></div>
+        <div class="metric"><b>06</b><span>projets académiques menés</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PROJETS ============ -->
+  <section id="projets">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Études de cas</span>
+          <h2>Trois problèmes, trois solutions mesurées.</h2>
+        </div>
+        <p>
+          Chaque projet part d'une contrainte réelle : budget matériel, temps de recherche,
+          qualité des données. Je documente le problème, la méthode et le résultat —
+          y compris ce qui n'a pas fonctionné du premier coup.
+        </p>
+      </div>
+
+      <div class="cards">
+        <!-- 01 -->
+        <a class="card" href="#" data-reveal>
+          <div class="thumb">
+            <svg viewBox="0 0 400 250" aria-hidden="true">
+              <defs>
+                <pattern id="dots1" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.1" fill="currentColor" opacity=".16"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="250" fill="url(#dots1)"/>
+              <rect x="92" y="64" width="108" height="122" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+              <rect x="220" y="92" width="86" height="80" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".3" stroke-dasharray="5 5"/>
+              <circle cx="146" cy="125" r="3" fill="currentColor" opacity=".75"/>
+              <path d="M92 64h10M92 64v10M200 64h-10M200 64v10M92 186h10M92 186v-10M200 186h-10M200 186v-10" stroke="currentColor" stroke-width="1.4" opacity=".7" fill="none"/>
+            </svg>
+            <span class="tag-num">01</span>
+          </div>
+          <div class="card-body">
+            <span class="cat">Vision par ordinateur</span>
+            <h3>Tri automatique des déchets par caméra embarquée</h3>
+            <p class="problem">Un centre de collecte voulait réduire les erreurs de tri sans remplacer son parc de bacs.</p>
+            <p class="result"><b>94 %</b> de précision, inférence en <b>18 ms</b> sur Raspberry Pi.</p>
+            <div class="tags"><span>PyTorch</span><span>OpenCV</span><span>Edge</span></div>
+          </div>
+        </a>
+
+        <!-- 02 -->
+        <a class="card" href="#" data-reveal>
+          <div class="thumb">
+            <svg viewBox="0 0 400 250" aria-hidden="true">
+              <rect x="70" y="46" width="122" height="158" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+              <path d="M86 74h90M86 90h74M86 106h90M86 122h58M86 138h82M86 154h66" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".22"/>
+              <rect x="214" y="66" width="116" height="120" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+              <rect x="228" y="86" width="74" height="7" rx="3.5" fill="currentColor" opacity=".45"/>
+              <rect x="228" y="104" width="88" height="5" rx="2.5" fill="currentColor" opacity=".22"/>
+              <rect x="228" y="118" width="66" height="5" rx="2.5" fill="currentColor" opacity=".22"/>
+              <rect x="228" y="132" width="80" height="5" rx="2.5" fill="currentColor" opacity=".22"/>
+              <path d="M192 126h18" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+              <path d="M206 121l5 5-5 5" stroke="currentColor" stroke-width="1.4" fill="none" opacity=".6"/>
+            </svg>
+            <span class="tag-num">02</span>
+          </div>
+          <div class="card-body">
+            <span class="cat">Recherche documentaire · RAG</span>
+            <h3>Assistant de recherche pour dossiers réglementaires</h3>
+            <p class="problem">Retrouver la bonne clause dans 400 PDF prenait près de 20 minutes par requête.</p>
+            <p class="result">Réponse sourcée en <b>30 secondes</b>, soit <b>96 %</b> de temps de recherche en moins.</p>
+            <div class="tags"><span>Python</span><span>Embeddings</span><span>FastAPI</span></div>
+          </div>
+        </a>
+
+        <!-- 03 -->
+        <a class="card" href="#" data-reveal>
+          <div class="thumb">
+            <svg viewBox="0 0 400 250" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="1" opacity=".14">
+                <path d="M70 190h260M70 150h260M70 110h260M70 70h260"/>
+              </g>
+              <g fill="currentColor" opacity=".16">
+                <rect x="86" y="140" width="26" height="50"/>
+                <rect x="128" y="112" width="26" height="78"/>
+                <rect x="170" y="128" width="26" height="62"/>
+                <rect x="212" y="88" width="26" height="102"/>
+                <rect x="254" y="106" width="26" height="84"/>
+                <rect x="296" y="66" width="26" height="124"/>
+              </g>
+              <path d="M99 132 L141 104 L183 120 L225 76 L267 96 L309 56" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="225" cy="76" r="3.2" fill="currentColor" opacity=".85"/>
+            </svg>
+            <span class="tag-num">03</span>
+          </div>
+          <div class="card-body">
+            <span class="cat">Modèles tabulaires</span>
+            <h3>Prédiction du risque de décrochage scolaire</h3>
+            <p class="problem">Repérer les étudiants à risque avant la mi-session, pas après les résultats finaux.</p>
+            <p class="result"><b>AUC 0,89</b> et trois indicateurs directement actionnables.</p>
+            <div class="tags"><span>scikit-learn</span><span>pandas</span><span>SQL</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METHODE ============ -->
+  <section id="methode" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Comment je travaille</span>
+          <h2>Une démarche courte, mesurée, reproductible.</h2>
+        </div>
+        <p>
+          La plupart des projets d'IA échouent sur le cadrage, pas sur le modèle.
+          Je commence donc toujours par la décision à prendre.
+        </p>
+      </div>
+
+      <div class="method-grid">
+        <div class="step" data-reveal>
+          <b>01</b>
+          <h3>Cadrer</h3>
+          <p>Comprendre la décision visée et le coût d'une erreur, avant de toucher aux données.</p>
+        </div>
+        <div class="step" data-reveal>
+          <b>02</b>
+          <h3>Prototyper</h3>
+          <p>Une référence simple et mesurée d'abord. Un modèle complexe ne se justifie qu'ensuite.</p>
+        </div>
+        <div class="step" data-reveal>
+          <b>03</b>
+          <h3>Valider</h3>
+          <p>Métriques, biais, cas limites, coût de déploiement. Ce qui ne passe pas est documenté.</p>
+        </div>
+        <div class="step" data-reveal>
+          <b>04</b>
+          <h3>Livrer</h3>
+          <p>Pipeline reproductible, documentation lisible, passation — pas un notebook abandonné.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPETENCES ============ -->
+  <section id="competences" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Compétences</span>
+          <h2>Des outils choisis pour le problème, pas l'inverse.</h2>
+        </div>
+        <p>Je préfère une solution lisible qu'une solution spectaculaire — surtout quand quelqu'un d'autre doit la maintenir.</p>
+      </div>
+
+      <div class="skills">
+        <div class="skill" data-reveal>
+          <h3>Modélisation</h3>
+          <ul>
+            <li>PyTorch</li>
+            <li>scikit-learn</li>
+            <li>XGBoost</li>
+            <li>CNN &amp; RNN</li>
+          </ul>
+        </div>
+        <div class="skill" data-reveal>
+          <h3>Données</h3>
+          <ul>
+            <li>pandas · NumPy</li>
+            <li>SQL</li>
+            <li>Nettoyage &amp; features</li>
+            <li>Visualisation</li>
+          </ul>
+        </div>
+        <div class="skill" data-reveal>
+          <h3>Ingénierie</h3>
+          <ul>
+            <li>Python</li>
+            <li>Git · GitHub Actions</li>
+            <li>Docker</li>
+            <li>API FastAPI</li>
+          </ul>
+        </div>
+        <div class="skill" data-reveal>
+          <h3>IA appliquée</h3>
+          <ul>
+            <li>RAG &amp; embeddings</li>
+            <li>Vision par ordinateur</li>
+            <li>NLP</li>
+            <li>Évaluation de modèles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARCOURS ============ -->
+  <section id="parcours" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Parcours</span>
+          <h2>Formation et terrain.</h2>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="row">
+          <span class="year">2024 — 2026</span>
+          <div>
+            <h3>Techniques en intelligence artificielle</h3>
+            <p>Formation intensive axée sur les projets : modélisation, déploiement, évaluation.</p>
+          </div>
+          <span class="where">Collège O'Sullivan, Québec</span>
+        </div>
+        <div class="row">
+          <span class="year">2025</span>
+          <div>
+            <h3>Projet étudiant — vision embarquée</h3>
+            <p>Conception d'un classifieur temps réel contraint en mémoire, avec démonstration publique.</p>
+          </div>
+          <span class="where">Projet personnel</span>
+        </div>
+        <div class="row">
+          <span class="year">2025</span>
+          <div>
+            <h3>Stage — automatisation de traitement documentaire</h3>
+            <p>Pipeline de recherche sémantique sur un corpus interne, du prototype à la mise en service.</p>
+          </div>
+          <span class="where">À préciser</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div data-reveal>
+          <span class="eyebrow">Contact</span>
+          <h2>Un stage, un mandat, un problème à régler ?</h2>
+          <p>Décrivez la situation en trois lignes. Je réponds sous 48 h, avec une première lecture du problème.</p>
+          <a class="mail" href="mailto:samuel.kamga@exemple.ca">samuel.kamga@exemple.ca</a>
+        </div>
+        <div data-reveal>
+          <div class="socials">
+            <a href="https://github.com/kksinfotel-hub" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="#">LinkedIn ↗</a>
+            <a href="#">CV (PDF) ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Samuel Kamga Kounga · Québec</span>
+    <span>Maquette de démonstration · contenus à valider</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

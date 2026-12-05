@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectVisual from './ProjectVisual.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  index: number;
+}
+
+const { projet, index } = Astro.props;
+const { titre, categorie, probleme, resultat, tags, visuel, images } = projet.data;
+const capture = images?.[0];
+const numero = String(index + 1).padStart(2, '0');
+---
+
+<a class="project" href={url(`projets/${projet.id}/`)} data-reveal>
+  <div class="project-media">
+    {
+      capture ? (
+        <img src={url(capture.src)} alt={capture.alt} loading="lazy" decoding="async" />
+      ) : (
+        <ProjectVisual variant={visuel} id={projet.id} />
+      )
+    }
+    <span class="project-num">{numero}</span>
+  </div>
+
+  <div class="project-body">
+    <span class="cat">{categorie}</span>
+    <h3>{titre}</h3>
+    <p class="problem">{probleme}</p>
+    <p class="result" set:html={resultat} />
+    <div class="tags">{tags.map((tag) => <span>{tag}</span>)}</div>
+    <span class="project-link">Lire l’étude de cas <span aria-hidden="true">→</span></span>
+  </div>
+</a>
