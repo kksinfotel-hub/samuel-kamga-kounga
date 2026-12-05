@@ -496,37 +496,37 @@ h2 {
 }
 
 /* ---------- cartes projet ---------- */
+/* Structure Strata : grille à deux colonnes, capture pleine largeur de carte,
+   puis titre et texte sous l'image — aucun cadre autour de la carte. */
 .projects {
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 24px;
+  align-items: start;
 }
 
-/* Capture en pleine largeur de la carte : l'illustration passe avant le texte. */
 .project {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
   text-decoration: none;
-  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project:hover {
   transform: translateY(-3px);
-  border-color: rgba(56, 225, 242, 0.45);
-  box-shadow: 0 30px 60px -45px rgba(56, 225, 242, 0.65), 0 0 0 1px rgba(56, 225, 242, 0.12);
 }
 
 .project-media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   min-height: 0;
   overflow: hidden;
-  border-right: 0;
-  border-bottom: 1px solid var(--line-soft);
-  background: radial-gradient(120% 120% at 20% 0%, #121a23 0%, #090c11 62%);
+  border-radius: 6px;
+  background: #0b0e13;
 }
 
 /* `contain` : la capture est montrée entière, jamais rognée. */
@@ -570,9 +570,10 @@ h2 {
 }
 
 .project-body {
-  padding: 22px 24px 24px;
+  padding: 16px 2px 0;
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .cat {
@@ -587,26 +588,26 @@ h2 {
 .project h3 {
   font-family: var(--grot);
   font-weight: 600;
-  font-size: 1.22rem;
-  line-height: 1.24;
+  font-size: 1.06rem;
+  line-height: 1.28;
   letter-spacing: -0.02em;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--text);
 }
 
 .problem {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--muted);
-  line-height: 1.58;
-  margin: 10px 0 0;
+  line-height: 1.55;
+  margin: 8px 0 0;
 }
 
 .result {
-  margin: 16px 0 0;
-  padding-left: 12px;
+  margin: 12px 0 0;
+  padding-left: 10px;
   border-left: 2px solid var(--accent);
-  font-size: 0.83rem;
-  line-height: 1.52;
+  font-size: 0.8rem;
+  line-height: 1.5;
   color: var(--text-soft);
 }
 
@@ -1327,6 +1328,13 @@ footer a:hover {
 }
 
 /* ---------- responsive ---------- */
+/* Sous 1240 px, la colonne de droite devient trop étroite pour deux cartes. */
+@media (max-width: 1240px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1120px) {
   .metrics {
     grid-template-columns: repeat(2, 1fr);
@@ -1424,14 +1432,9 @@ footer a:hover {
     padding-top: 40px;
   }
 
-  .project {
-    grid-template-columns: 1fr;
-  }
-
   .project-media {
-    border-right: 0;
-    border-bottom: 1px solid var(--line-soft);
-    aspect-ratio: 16 / 9;
+    border-bottom: 0;
+    aspect-ratio: 16 / 10;
     min-height: 0;
   }
 
