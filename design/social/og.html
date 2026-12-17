@@ -47,7 +47,7 @@
 
       .top {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 24px;
         padding-bottom: 22px;
@@ -55,12 +55,26 @@
       }
 
       .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
         font-size: 26px;
         font-weight: 600;
         letter-spacing: -0.02em;
       }
 
-      .brand span {
+      .brand img {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      }
+
+      .brand-name {
+        color: var(--color-text);
+      }
+
+      .brand-dot {
         color: var(--color-muted);
       }
 
@@ -185,7 +199,10 @@
   <body>
     <div class="frame">
       <header class="top">
-        <div class="brand">Samuel Kamga Kounga<span>.</span></div>
+        <div class="brand">
+          <img src="./emblem-kks.png" alt="" width="46" height="46" />
+          <span class="brand-name">Samuel Kamga Kounga<span class="brand-dot">.</span></span>
+        </div>
         <div class="kicker">IA appliquée — Québec</div>
       </header>
 

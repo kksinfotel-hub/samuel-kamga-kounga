@@ -9,7 +9,10 @@ const hasCv = existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href={url('/')}>{profile.name}<span>.</span></a>
+    <a class="brand" href={url('/')}>
+      <img class="brand-mark" src={url('images/emblem-kks.png')} alt="" width="38" height="38" />
+      <span class="brand-text">{profile.name}<span class="brand-dot">.</span></span>
+    </a>
 
     <nav class="nav" aria-label="Navigation principale">
       <a href={url('/#projets')}>Projets</a>

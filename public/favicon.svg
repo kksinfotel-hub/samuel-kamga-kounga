@@ -1,12 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Samuel Kamga Kounga">
-  <rect width="32" height="32" rx="7" fill="#38e1f2" />
-  <text
-    x="16"
-    y="23.5"
-    text-anchor="middle"
-    font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-    font-size="19"
-    font-weight="700"
-    fill="#04252a"
-  >S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="KKS">
+  <path d="M200 10L364.48 105V295L200 390L35.52 295V105Z" fill="#d8b46b"/>
+  <path d="M200 42L337.0 121V279L200 358L63.0 279V121Z" fill="#0d1015"/>
+  <g fill="none" stroke="#f0d79c"><g transform="translate(27.5 85) scale(1.15)" fill="none" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="24"><path d="M45 45V155"/><path d="M45 100L95 45M45 100L95 155"/><path d="M115 45V155"/><path d="M115 100L165 45M115 100L165 155"/></g></g>
+  <g fill="none" stroke="#0f8f8e"><g transform="translate(27.5 85) scale(1.15)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"><path d="M245 65C245 38 195 38 195 70C195 95 245 105 245 130C245 162 195 162 195 135"/></g></g>
 </svg>

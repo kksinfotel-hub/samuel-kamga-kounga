@@ -40,10 +40,13 @@ src/
     ├── fonts.css      Anciennes déclarations @font-face (thème sombre, plus importées)
     └── global.css     Tout le style du site
 public/
-├── favicon.svg
+├── favicon.svg, favicon-16/32/48/64.png, favicon.ico
+├── apple-touch-icon.png
+├── images/emblem-kks.png   Emblème KKS utilisé dans l'en-tête
 ├── og.png             Aperçu social 1200 × 630
 └── cv.pdf             ← à déposer (voir plus bas)
 design/portfolio/      Direction retenue (home.html, tokens.css) et brouillons B/C
+design/social/         Source de l'aperçu social et de son emblème
 maquette/, maquette-2/  Anciennes maquettes HTML (hors build, non publiées)
 ```
 
@@ -156,6 +159,9 @@ Points à compléter avant publication :
 - **Aperçu social** : `public/og.png` (1200 × 630), généré depuis `design/social/og.html`.
   Le rééditer dans `design/social/og.html` puis relancer Chrome headless sur
   `--window-size=1200,630 --screenshot=public/og.png`.
+- **Emblème** : `public/images/emblem-kks.png` est affiché dans l'en-tête et dans
+  `design/social/og.html`. Le favicon utilise la version simplifiée `favicon.svg`
+  (plus lisible en onglet), avec des replis PNG et ICO.
 - **Coordonnées publiques** : le courriel, LinkedIn et GitHub sont centralisés dans
   `src/lib/site.ts`, utilisé par la page d'accueil, l'en-tête, le pied de page et le JSON-LD.
 - **Métadonnées** : Open Graph/Twitter avec `og:url` et `og:image` absolus, JSON-LD `Person`,
