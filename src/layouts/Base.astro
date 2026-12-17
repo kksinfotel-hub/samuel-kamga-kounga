@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { url } from '../lib/url';
+import { profile } from '../lib/site';
 
 interface Props {
   title: string;
@@ -9,6 +10,27 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+const siteBase = Astro.site ?? Astro.url;
+const homeUrl = new URL(url('/'), siteBase).href;
+const socialImage = new URL(url('og.png'), siteBase).href;
+const portraitUrl = new URL(url('images/portrait.jpg'), siteBase).href;
+
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  url: homeUrl,
+  image: portraitUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Québec',
+    addressRegion: 'QC',
+    addressCountry: 'CA',
+  },
+  sameAs: [profile.linkedin, profile.github],
+});
 ---
 
 <!doctype html>
@@ -20,14 +42,29 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <meta name="theme-color" content="#07080b" />
+    <meta name="theme-color" content="#f5f7fb" />
     <meta name="author" content="Samuel Kamga Kounga" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CA" />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Samuel Kamga Kounga — consultant en intelligence artificielle à Québec"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <script type="application/ld+json" set:html={personJsonLd} />
 
     <script is:inline>
       document.documentElement.classList.add('js');

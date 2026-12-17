@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="dsh-design" content="web 1440x900" />
+    <title>Direction B · Grille suisse — Samuel Kamga Kounga</title>
+    <style>
+      /* Direction B — Grille suisse : blanc, noir, rouge, filets épais, aucun arrondi. */
+      :root {
+        --color-bg: #ffffff;
+        --color-surface: #f1f1f1;
+        --color-text: #0a0a0a;
+        --color-muted: #545454;
+        --color-line: #0a0a0a;
+        --color-primary: #d9001b;
+        --color-primary-ink: #ffffff;
+        --color-accent: #0a0a0a;
+        --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        --radius-sm: 0px;
+        --shadow-sm: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+
+      .page {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 70px;
+        border-bottom: 2px solid var(--color-line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        background: var(--color-text);
+        color: var(--color-bg);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .nav {
+        display: flex;
+        gap: 2px;
+      }
+
+      .nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        color: var(--color-text);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .nav a:hover {
+        background: var(--color-text);
+        color: var(--color-bg);
+      }
+
+      main {
+        padding-top: 46px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .copy {
+        grid-column: 1 / span 8;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0;
+        padding-top: 12px;
+        border-top: 3px solid var(--color-line);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow .idx {
+        color: var(--color-muted);
+        font-weight: 400;
+      }
+
+      h1 {
+        margin: 26px 0 0;
+        font-size: clamp(3.6rem, 6.7vw, 6.3rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+
+      .lead {
+        margin: 28px 0 0;
+        max-width: 52ch;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 26px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 24px;
+        background: var(--color-primary);
+        color: var(--color-primary-ink);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        transition: transform 0.12s ease;
+      }
+
+      .btn:active {
+        transform: translate(2px, 2px);
+      }
+
+      .link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-transform: uppercase;
+      }
+
+      .aside {
+        grid-column: 9 / span 4;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 380px;
+        padding: 28px 24px;
+        background: var(--color-primary);
+        color: var(--color-primary-ink);
+      }
+
+      .aside .label {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .aside .num {
+        margin: 24px 0 10px;
+        font-size: 116px;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+      }
+
+      .aside .num-caption {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .aside .foot {
+        margin-top: 28px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.65);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 56px;
+        padding-top: 22px;
+        border-top: 2px solid var(--color-line);
+      }
+
+      .step {
+        grid-column: span 4;
+      }
+
+      .step .idx {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .step h2 {
+        margin: 8px 0 0;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .step p {
+        margin: 8px 0 0;
+        max-width: 34ch;
+        color: var(--color-muted);
+        font-size: 14px;
+      }
+
+      .footline {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 40px;
+        padding-top: 14px;
+        border-top: 1px solid var(--color-line);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 1000px) {
+        .page {
+          padding: 0 24px;
+        }
+
+        .copy {
+          grid-column: 1 / span 12;
+        }
+
+        .aside {
+          grid-column: 1 / span 5;
+          min-height: 220px;
+        }
+
+        h1 {
+          font-size: clamp(3rem, 8vw, 5rem);
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          grid-column: auto;
+          padding-top: 16px;
+          border-top: 1px solid var(--color-line);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .page {
+          padding: 44px 18px 0;
+        }
+
+        .top {
+          min-height: 64px;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .copy,
+        .aside {
+          grid-column: 1 / -1;
+        }
+
+        .aside {
+          grid-column: auto;
+          min-height: 0;
+          padding: 22px 20px;
+        }
+
+        .aside .num {
+          margin: 16px 0 8px;
+          font-size: 72px;
+        }
+
+        h1 {
+          font-size: clamp(2.6rem, 14vw, 4rem);
+        }
+
+        .eyebrow {
+          gap: 10px;
+        }
+
+        .actions {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        main {
+          padding-top: 30px;
+        }
+
+        .steps {
+          margin-top: 40px;
+        }
+
+        .footline {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="brand" href="#accueil">
+          <span class="mark" aria-hidden="true">SK</span>
+          Samuel Kamga Kounga
+        </a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a href="#projets">Projets</a>
+          <a href="#accompagnement">Accompagnement</a>
+          <a href="#parcours">Parcours</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="accueil">
+        <section class="hero">
+          <div class="copy">
+            <p class="eyebrow">
+              <span class="idx">01</span>
+              Consultant en intelligence artificielle — Québec
+            </p>
+            <h1>De la donnée brute à la décision qui compte.</h1>
+            <p class="lead">
+              J’accompagne les organisations qui ont un problème de données et pas encore de
+              solution : audit du besoin, prototype mesuré, mise en production. Un seul
+              interlocuteur, du diagnostic au déploiement.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#contact">Discuter d’un projet</a>
+              <a class="link" href="#projets">Voir les études de cas <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <aside class="aside" aria-label="Preuves">
+            <div class="label">
+              <span>Preuves</span>
+              <span>Québec · Canada</span>
+            </div>
+            <div>
+              <div class="num" aria-hidden="true">03</div>
+              <div class="num-caption">études de cas mesurées</div>
+            </div>
+            <p class="foot">
+              553 897 permis nettoyés sur 37 ans · 99,19 % de complétude après ETL · 3 films livrés
+              en 9 jours
+            </p>
+          </aside>
+        </section>
+
+        <section class="steps" id="accompagnement" aria-label="Accompagnement">
+          <div class="step">
+            <span class="idx">01</span>
+            <h2>Audit &amp; cadrage</h2>
+            <p>Une à deux semaines pour savoir si l’IA est la bonne réponse — et à quelles conditions.</p>
+          </div>
+          <div class="step">
+            <span class="idx">02</span>
+            <h2>Prototype &amp; validation</h2>
+            <p>Un modèle entraîné sur vos données et mesuré selon vos critères, en quelques semaines.</p>
+          </div>
+          <div class="step">
+            <span class="idx">03</span>
+            <h2>Déploiement &amp; transfert</h2>
+            <p>Mise en production, intégration à vos outils, supervision. L’objectif : une équipe autonome.</p>
+          </div>
+        </section>
+
+        <div class="footline">
+          <span>Études de cas : Chantier Radar · Tourage · Chaîne vidéo</span>
+          <span>Disponible pour un mandat</span>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

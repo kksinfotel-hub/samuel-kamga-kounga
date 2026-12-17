@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Samuel Kamga Kounga — aperçu social</title>
+    <style>
+      :root {
+        --color-bg: #f5f7fb;
+        --color-surface: #ffffff;
+        --color-text: #0f172a;
+        --color-muted: #55657d;
+        --color-line: #e2e8f0;
+        --color-primary: #2457f5;
+        --color-accent: #0f8f8e;
+        --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .frame {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 54px 72px 44px;
+      }
+
+      .top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      .brand {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span {
+        color: var(--color-muted);
+      }
+
+      .kicker {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 64px;
+        align-items: center;
+        flex: 1;
+        padding: 26px 0 18px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 28px;
+        height: 2px;
+        background: var(--color-accent);
+        flex: none;
+      }
+
+      h1 {
+        margin: 20px 0 0;
+        max-width: 760px;
+        font-size: 62px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      h1 em {
+        font-style: normal;
+        color: var(--color-accent);
+      }
+
+      .sub {
+        max-width: 54ch;
+        margin: 22px 0 0;
+        color: var(--color-muted);
+        font-size: 19px;
+        line-height: 1.5;
+      }
+
+      .portrait-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .portrait {
+        width: 224px;
+        height: 224px;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        object-fit: cover;
+        object-position: center 30%;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .status .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--color-accent);
+        flex: none;
+      }
+
+      .place {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--color-line);
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.02em;
+      }
+
+      .email {
+        color: var(--color-primary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <header class="top">
+        <div class="brand">Samuel Kamga Kounga<span>.</span></div>
+        <div class="kicker">IA appliquée — Québec</div>
+      </header>
+
+      <main class="main">
+        <div>
+          <p class="eyebrow">Consultant en intelligence artificielle</p>
+          <h1>De la donnée brute à <em>la&nbsp;décision qui compte.</em></h1>
+          <p class="sub">
+            Audit, prototype et déploiement — un seul interlocuteur, du diagnostic à la mise en
+            service.
+          </p>
+        </div>
+
+        <div class="portrait-card">
+          <img class="portrait" src="./portrait.jpg" alt="" width="224" height="224" />
+          <span class="status"><span class="dot" aria-hidden="true"></span>Disponible immédiatement</span>
+          <span class="place">Québec · Canada</span>
+        </div>
+      </main>
+
+      <footer class="bottom">
+        <span class="email">kksinfotel@gmail.com</span>
+        <span>Trois études de cas mesurées</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,12 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { url } from '../lib/url';
+import { profile } from '../lib/site';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 
-const contactEmail = 'samuel.kamga@exemple.ca';
+const contactEmail = profile.email;
+const hasCv = existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
 
 const offres = [
   {
@@ -52,156 +58,212 @@ const offres = [
   title="Samuel Kamga Kounga — Consultant en intelligence artificielle"
   description="Consultant en IA à Québec. Audit, prototype et déploiement de solutions d’intelligence artificielle pour des problèmes d’affaires concrets. Études de cas : traitement et visualisation de données ouvertes, recherche d’idées d’affaires, SaaS pour artisans, production vidéo automatisée."
 >
-  <div class="split">
-    <!-- ============ COLONNE GAUCHE — IDENTITÉ ============ -->
-    <aside class="identity">
-      <div class="identity-inner">
-        <img
-          class="portrait"
-          src={url('images/portrait.jpg')}
-          alt="Portrait de Samuel Kamga Kounga"
-          width="485"
-          height="485"
-          decoding="async"
-        />
+  <Header />
 
-        <h1>Samuel Kamga Kounga</h1>
-        <p class="identity-role">Consultant en intelligence artificielle · Québec</p>
-
-        <div class="status">
-          <span class="dot"></span>
-          Disponible immédiatement · Ouvert aux sollicitations
-        </div>
-
-        <nav class="identity-links" aria-label="Contact">
-          <a href={`mailto:${contactEmail}`}>Courriel <span aria-hidden="true">→</span></a>
-          <a href="#">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/kksinfotel-hub" target="_blank" rel="noopener">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <a href={url('cv.pdf')}>CV (PDF) <span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
-    </aside>
-
-    <!-- ============ COLONNE DROITE — CONTENU ============ -->
-    <main class="feed" id="top">
-      <section class="intro" id="accueil">
-        <p class="tagline">De la donnée brute à <em>la décision qui compte.</em></p>
+  <main id="accueil">
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span>Consultant en intelligence artificielle</span>
+          <span class="eyebrow-loc">· Québec</span>
+        </p>
+        <h1>De la donnée brute à <span class="hl">la&nbsp;décision qui compte.</span></h1>
         <p class="lead">
           J’accompagne les organisations qui ont un problème de données et pas encore de
           solution : audit du besoin, prototype mesuré, mise en production. Un seul
           interlocuteur, du diagnostic au déploiement.
         </p>
 
-        <div class="metrics" data-reveal>
-          <div class="metric"><b>04</b><span>projets &amp; produits IA livrés</span></div>
-          <div class="metric"><b>9 M+</b><span>valeurs nettoyées et analysées</span></div>
-          <div class="metric"><b>99,19 %</b><span>complétude des données après ETL</span></div>
-          <div class="metric"><b>7 min 57</b><span>vidéo motion design générée par pipeline IA</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Discuter d’un projet</a>
+          <a class="btn btn-secondary" href="#projets">Voir les études de cas</a>
         </div>
-      </section>
+      </div>
 
-      <!-- ============ PROJETS ============ -->
-      <section id="projets">
-        <div class="sec-head" data-reveal>
+      <aside class="panel hero-panel" aria-label="Disponibilité et approche">
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span>
           <div>
-            <span class="eyebrow">Études de cas</span>
-            <h2>Quatre projets, quatre problèmes distincts.</h2>
+            <strong>Disponible immédiatement</strong>
+            <span>Québec · Canada</span>
           </div>
-          <p>
-            Chaque mission part d’une contrainte réelle : budget matériel, délai, qualité des
-            données. Je documente le problème, la démarche et l’impact — y compris ce qui n’a
-            pas fonctionné du premier coup.
-          </p>
         </div>
 
-        <div class="projects">
-          {projets.map((projet, index) => <ProjectCard projet={projet} index={index} />)}
-        </div>
-      </section>
-
-      <!-- ============ ACCOMPAGNEMENT ============ -->
-      <section id="accompagnement">
-        <div class="sec-head" data-reveal>
+        <dl class="facts">
           <div>
-            <span class="eyebrow">Accompagnement</span>
-            <h2>Trois étapes, un seul interlocuteur.</h2>
+            <dt>Approche</dt>
+            <dd>Audit → prototype → déploiement</dd>
           </div>
-          <p>
-            De l’audit au déploiement. À chaque étape, vous savez ce qui est livré, ce que ça
-            engage et ce que ça change — sans jargon et sans boîte noire.
-          </p>
-        </div>
-
-        <div class="offers">
-          {offres.map((offre) => (
-            <article class="offer" data-reveal>
-              <span class="offer-num">{offre.num}</span>
-              <h3>{offre.titre}</h3>
-              <p>{offre.texte}</p>
-              <ul>
-                {offre.livrables.map((item) => <li>{item}</li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <!-- ============ PARCOURS ============ -->
-      <section id="parcours">
-        <div class="sec-head" data-reveal>
           <div>
-            <span class="eyebrow">Parcours</span>
-            <h2>Formation et terrain.</h2>
+            <dt>Produits</dt>
+            <dd>Chantier Radar, Tourage</dd>
           </div>
-        </div>
+        </dl>
 
-        <div data-reveal>
-          <div class="row">
-            <span class="year">2025 — aujourd’hui</span>
-            <div>
-              <h3>Accompagnement en intelligence artificielle</h3>
-              <p>Missions d’audit, de prototypage et de déploiement, du diagnostic à la mise en service.</p>
-            </div>
-            <span class="where">Indépendant</span>
-          </div>
-          <div class="row">
-            <span class="year">2025</span>
-            <div>
-              <h3>Lancement de Chantier Radar et Tourage</h3>
-              <p>Conception, développement et mise en marché de deux produits SaaS, du pipeline de données à l’offre commerciale.</p>
-            </div>
-            <span class="where">Produits propres</span>
-          </div>
-          <div class="row">
-            <span class="year">2024 — 2026</span>
-            <div>
-              <h3>Techniques en intelligence artificielle</h3>
-              <p>Formation intensive axée sur les projets : modélisation, déploiement, évaluation.</p>
-            </div>
-            <span class="where">Collège O’Sullivan, Québec</span>
-          </div>
-        </div>
-      </section>
+        <ul class="services">
+          <li>
+            <span class="num">01</span>
+            <b>Audit &amp; cadrage</b>
+            <small>1–2 semaines</small>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <b>Prototype &amp; validation</b>
+            <small>Quelques semaines</small>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <b>Déploiement &amp; transfert</b>
+            <small>Équipe autonome</small>
+          </li>
+        </ul>
 
-      <!-- ============ CONTACT ============ -->
-      <section class="contact" id="contact">
-        <div class="panel" data-reveal>
+        <p class="panel-note">
+          Premier échange de 30 minutes, sans engagement. Réponse sous 48 h ouvrées.
+        </p>
+      </aside>
+    </section>
+
+    <div class="wrap">
+      <div class="metrics" aria-label="Résultats mesurés">
+        <div class="metric">
+          <b>553 897</b>
+          <span>permis nettoyés sur 37 ans</span>
+        </div>
+        <div class="metric">
+          <b>99,19 %</b>
+          <span>de complétude après ETL</span>
+        </div>
+        <div class="metric">
+          <b>450 $/mois</b>
+          <span>récupérés par boulangerie</span>
+        </div>
+        <div class="metric">
+          <b>3 films</b>
+          <span>livrés en 9 jours</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PROJETS ============ -->
+    <section class="wrap section" id="projets">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Études de cas</span>
+          <h2>Quatre projets, quatre problèmes distincts.</h2>
+        </div>
+        <p>
+          Chaque mission part d’une contrainte réelle : budget matériel, délai, qualité des
+          données. Je documente le problème, la démarche et l’impact — y compris ce qui n’a
+          pas fonctionné du premier coup.
+        </p>
+      </div>
+
+      <div class="projects">
+        {projets.map((projet, index) => <ProjectCard projet={projet} index={index} />)}
+      </div>
+    </section>
+
+    <!-- ============ ACCOMPAGNEMENT ============ -->
+    <section class="wrap section" id="accompagnement">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Accompagnement</span>
+          <h2>Trois étapes, un seul interlocuteur.</h2>
+        </div>
+        <p>
+          De l’audit au déploiement. À chaque étape, vous savez ce qui est livré, ce que ça
+          engage et ce que ça change — sans jargon et sans boîte noire.
+        </p>
+      </div>
+
+      <div class="offers">
+        {offres.map((offre) => (
+          <article class="offer" data-reveal>
+            <span class="offer-num">{offre.num}</span>
+            <h3>{offre.titre}</h3>
+            <p>{offre.texte}</p>
+            <ul>
+              {offre.livrables.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="wrap section" id="parcours">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Parcours</span>
+          <h2>Formation et terrain.</h2>
+        </div>
+      </div>
+
+      <div class="timeline" data-reveal>
+        <div class="row">
+          <span class="year">2025 — aujourd’hui</span>
+          <div>
+            <h3>Accompagnement en intelligence artificielle</h3>
+            <p>Missions d’audit, de prototypage et de déploiement, du diagnostic à la mise en service.</p>
+          </div>
+          <span class="where">Indépendant</span>
+        </div>
+        <div class="row">
+          <span class="year">2025</span>
+          <div>
+            <h3>Lancement de Chantier Radar et Tourage</h3>
+            <p>Conception, développement et mise en marché de deux produits SaaS, du pipeline de données à l’offre commerciale.</p>
+          </div>
+          <span class="where">Produits propres</span>
+        </div>
+        <div class="row">
+          <span class="year">2024 — 2026</span>
+          <div>
+            <h3>Techniques en intelligence artificielle</h3>
+            <p>Formation intensive axée sur les projets : modélisation, déploiement, évaluation.</p>
+          </div>
+          <span class="where">Collège O’Sullivan, Québec</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="wrap section" id="contact">
+      <div class="panel contact-panel" data-reveal>
+        <div class="contact-copy">
           <span class="eyebrow">Contact</span>
           <h2>Parlons de votre problème de données.</h2>
           <p>
             Un premier échange de 30 minutes, sans engagement, pour clarifier le besoin et
             voir si l’IA est la bonne réponse. Réponse sous 48 h ouvrées.
           </p>
-          <a class="mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </div>
-      </section>
 
-      <footer class="feed-footer">
-        <span>© {new Date().getFullYear()} Samuel Kamga Kounga — Québec</span>
-        <span>Site publié avec Astro sur GitHub Pages</span>
-      </footer>
-    </main>
-  </div>
+        <div class="contact-actions">
+          <div class="actions">
+            <a class="btn btn-primary" href={`mailto:${contactEmail}`}>Écrire un courriel</a>
+            {
+              hasCv && (
+                <a class="btn btn-secondary" href={url('cv.pdf')}>
+                  Télécharger le CV
+                </a>
+              )
+            }
+          </div>
+          <a class="contact-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <div class="contact-links">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
 </Base>

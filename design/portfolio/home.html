@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="dsh-design" content="web 1440x900" />
+    <title>Accueil · Samuel Kamga Kounga</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <style>
+      /* Direction A — Pro / tech : bleu technique, densité maîtrisée, chiffres nets. */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 76px;
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+
+      .brand span {
+        color: var(--color-muted);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 6px;
+        color: var(--color-muted);
+        font-size: 14px;
+        text-decoration: none;
+        transition: color 0.18s ease, background 0.18s ease;
+      }
+
+      .nav a:hover {
+        color: var(--color-text);
+        background: #eef2f8;
+      }
+
+      .nav a.contact {
+        color: var(--color-primary);
+        font-weight: 500;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 392px;
+        gap: 56px;
+        align-items: start;
+        padding-top: 64px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: '';
+        width: 28px;
+        height: 2px;
+        background: var(--color-accent);
+        flex: none;
+      }
+
+      h1 {
+        margin: 22px 0 0;
+        max-width: 14ch;
+        font-size: clamp(3rem, 4.7vw, 4.4rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+
+      h1 .hl {
+        color: var(--color-accent);
+      }
+
+      .lead {
+        margin: 24px 0 0;
+        max-width: 54ch;
+        color: var(--color-muted);
+        font-size: 1.06rem;
+        line-height: 1.65;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-primary {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-primary-ink);
+      }
+
+      .btn-primary:hover {
+        background: #1e49d6;
+      }
+
+      .btn-secondary {
+        background: var(--color-surface);
+        border-color: var(--color-line);
+        color: var(--color-text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-secondary:hover {
+        border-color: #c9d3e1;
+      }
+
+      .panel {
+        padding: 26px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .status {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        margin-top: 7px;
+        border-radius: 50%;
+        background: var(--color-accent);
+        box-shadow: 0 0 0 4px rgba(15, 143, 142, 0.12);
+        flex: none;
+      }
+
+      .status strong {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .status span {
+        display: block;
+        margin-top: 3px;
+        color: var(--color-muted);
+        font-size: 14px;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 20px;
+        margin: 0;
+        padding-top: 18px;
+      }
+
+      .facts dt {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .facts dd {
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .services {
+        display: grid;
+        gap: 14px;
+        margin: 20px 0 0;
+        padding: 20px 0 0;
+        border-top: 1px solid var(--color-line);
+        list-style: none;
+      }
+
+      .services li {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: baseline;
+      }
+
+      .services .num {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .services b {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .services small {
+        color: var(--color-muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .panel-note {
+        margin: 22px 0 0;
+        padding-top: 18px;
+        border-top: 1px solid var(--color-line);
+        color: var(--color-muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 64px;
+        border-top: 1px solid var(--color-line);
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      .metric {
+        padding: 22px 24px 24px;
+        border-left: 1px solid var(--color-line);
+      }
+
+      .metric:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .metric b {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+      }
+
+      .metric span {
+        display: block;
+        max-width: 24ch;
+        margin-top: 7px;
+        color: var(--color-muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      @media (max-width: 1040px) {
+        .page {
+          padding: 0 28px;
+        }
+
+        .hero {
+          grid-template-columns: minmax(0, 1fr) 340px;
+          gap: 36px;
+        }
+
+        h1 {
+          font-size: clamp(2.6rem, 5.6vw, 3.6rem);
+        }
+
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .metric:nth-child(3) {
+          padding-left: 0;
+          border-left: 0;
+        }
+
+        .metric:nth-child(n + 3) {
+          border-top: 1px solid var(--color-line);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 0 20px;
+          padding-top: 44px;
+        }
+
+        .top {
+          min-height: 64px;
+        }
+
+        .nav a:not(.contact) {
+          display: none;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding-top: 40px;
+        }
+
+        h1 {
+          max-width: 16ch;
+          font-size: clamp(2.5rem, 10vw, 2.9rem);
+        }
+
+        .lead {
+          font-size: 1rem;
+        }
+
+        .panel {
+          padding: 22px;
+        }
+
+        .facts {
+          grid-template-columns: 1fr;
+        }
+
+        .metrics {
+          margin-top: 44px;
+        }
+
+        .metric {
+          padding: 18px 16px 20px;
+        }
+
+        .metric b {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="brand" href="#accueil">Samuel Kamga Kounga<span>.</span></a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a href="#projets">Projets</a>
+          <a href="#accompagnement">Accompagnement</a>
+          <a href="#parcours">Parcours</a>
+          <a class="contact" href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="accueil">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Consultant en intelligence artificielle · Québec</p>
+            <h1>
+              De la donnée brute à <span class="hl">la&nbsp;décision qui compte.</span>
+            </h1>
+            <p class="lead">
+              J’accompagne les organisations qui ont un problème de données et pas encore de
+              solution : audit du besoin, prototype mesuré, mise en production. Un seul
+              interlocuteur, du diagnostic au déploiement.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#contact">Discuter d’un projet</a>
+              <a class="btn btn-secondary" href="#projets">Voir les études de cas</a>
+            </div>
+          </div>
+
+          <aside class="panel" aria-label="Disponibilité et approche">
+            <div class="status">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <strong>Disponible immédiatement</strong>
+                <span>Québec · Canada</span>
+              </div>
+            </div>
+
+            <dl class="facts">
+              <div>
+                <dt>Approche</dt>
+                <dd>Audit → prototype → déploiement</dd>
+              </div>
+              <div>
+                <dt>Produits</dt>
+                <dd>Chantier Radar, Tourage</dd>
+              </div>
+            </dl>
+
+            <ul class="services">
+              <li>
+                <span class="num">01</span>
+                <b>Audit &amp; cadrage</b>
+                <small>1–2 semaines</small>
+              </li>
+              <li>
+                <span class="num">02</span>
+                <b>Prototype &amp; validation</b>
+                <small>Quelques semaines</small>
+              </li>
+              <li>
+                <span class="num">03</span>
+                <b>Déploiement &amp; transfert</b>
+                <small>Équipe autonome</small>
+              </li>
+            </ul>
+
+            <p class="panel-note">
+              Premier échange de 30 minutes, sans engagement. Réponse sous 48 h ouvrées.
+            </p>
+          </aside>
+        </section>
+
+        <section class="metrics" aria-label="Résultats mesurés">
+          <div class="metric">
+            <b>553 897</b>
+            <span>permis nettoyés sur 37 ans</span>
+          </div>
+          <div class="metric">
+            <b>99,19 %</b>
+            <span>de complétude après ETL</span>
+          </div>
+          <div class="metric">
+            <b>450 $/mois</b>
+            <span>récupérés par boulangerie</span>
+          </div>
+          <div class="metric">
+            <b>3 films</b>
+            <span>livrés en 9 jours</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

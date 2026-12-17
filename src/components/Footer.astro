@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/url';
+import { profile } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 
@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <span>© {year} Samuel Kamga Kounga — Québec</span>
     <span>
-      <a href="https://github.com/kksinfotel-hub" target="_blank" rel="noopener">GitHub</a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       · Site publié avec Astro sur GitHub Pages
     </span>
   </div>

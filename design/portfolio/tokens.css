@@ -1,0 +1,15 @@
+/* Direction A — Pro / tech : bleu technique, densité maîtrisée, chiffres nets. */
+:root {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-muted: #55657d;
+  --color-line: #e2e8f0;
+  --color-primary: #2457f5;
+  --color-primary-ink: #ffffff;
+  --color-accent: #0f8f8e;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+}

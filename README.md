@@ -3,8 +3,10 @@
 Site personnel de **Samuel Kamga Kounga**, consultant en intelligence artificielle à Québec.
 Construit avec [Astro](https://astro.build), publié sur GitHub Pages.
 
-Thème sombre, typographie Space Grotesk + JetBrains Mono, accent cyan. Les polices sont
-auto-hébergées : aucune requête vers un service externe, le site fonctionne hors ligne.
+Direction **A — « Bleu technique »** : fonds clairs, bleu d’action `#2457F5`, accent
+graphique `#0F8F8E`, typographie système et chiffres en monospace. Aucune requête vers un
+service externe, le site fonctionne hors ligne. Le détail du choix de design est dans
+`design/portfolio/README.md`.
 
 ---
 
@@ -34,12 +36,15 @@ src/
 │   ├── index.astro    Page d'accueil
 │   └── projets/[slug].astro  Page générée par étude de cas
 └── styles/
-    ├── fonts.css      Déclarations @font-face
+    ├── tokens.css     Variables du design system (couleurs, typo, espaces, ombres)
+    ├── fonts.css      Anciennes déclarations @font-face (thème sombre, plus importées)
     └── global.css     Tout le style du site
 public/
 ├── favicon.svg
+├── og.png             Aperçu social 1200 × 630
 └── cv.pdf             ← à déposer (voir plus bas)
-maquette/, maquette-2/  Archives des deux maquettes HTML (hors build, non publiées)
+design/portfolio/      Direction retenue (home.html, tokens.css) et brouillons B/C
+maquette/, maquette-2/  Anciennes maquettes HTML (hors build, non publiées)
 ```
 
 ---
@@ -100,7 +105,8 @@ Dans **`public/images/projets/<nom-du-projet>/`** — par exemple
 - Les **suivantes** sont insérées au fil du texte, après la première section.
 - Format conseillé : JPG, largeur 1600 px, qualité 82 (≈ 120–160 Ko par capture).
 - `barre` est facultatif : c'est le libellé de la barre de fenêtre. Par défaut, le nom du fichier.
-- Les images n'apparaissent **pas** sur les cartes de la page d'accueil, qui gardent les motifs SVG.
+- La première image sert de couverture sur la carte de la page d'accueil ; les motifs SVG restent
+  un repli pour un projet sans image.
 
 ---
 
@@ -129,21 +135,32 @@ Un domaine personnalisé s'ajoute dans **Settings → Pages → Custom domain**,
 Points à compléter avant publication :
 
 - [ ] **Le portrait** : `public/images/portrait.jpg` (carré, 485 × 485). Remplacer par la photo de votre choix.
-- [ ] **Le courriel** `samuel.kamga@exemple.ca` dans `src/pages/index.astro` (variable `contactEmail`).
-- [ ] **Le lien LinkedIn**, actuellement `#`, dans `src/pages/index.astro`.
-- [ ] **Le CV** : déposer le PDF sous `public/cv.pdf` (les liens pointent déjà vers `/cv.pdf`).
+- [x] **Le courriel** : `kksinfotel@gmail.com`, centralisé dans `src/lib/site.ts`.
+- [x] **Le lien LinkedIn** : `https://www.linkedin.com/in/samuel-kamga-kounga/`, dans `src/lib/site.ts`.
+- [ ] **Le CV — à faire plus tard** : concevoir un CV au format canadien (2 pages maximum, sans photo
+      ni date de naissance, avec profil, expériences orientées résultats, compétences, formation et
+      langues), puis déposer le PDF sous `public/cv.pdf`. Les liens CV des pages sont conditionnels :
+      ils apparaîtront automatiquement dès que le fichier existera (aucun lien mort en attendant).
 - [ ] **Le lien du projet vidéo** : ajouter `lien: https://...` dans `src/content/projets/chaine-video-ia.md`.
 - [ ] **Les dates du parcours**, à ajuster si besoin.
-- [ ] **Les visuels des cartes** : motifs SVG abstraits dans `src/components/ProjectVisual.astro`
-      (`carte`, `documents`, `donnees`, `video`), à remplacer par de vraies captures si vous en avez.
+- [ ] **Les visuels des cartes** : la première image de chaque étude sert de couverture ; les motifs
+      SVG de `src/components/ProjectVisual.astro` restent un repli pour les projets sans image.
 
 ---
 
 ## Notes techniques
 
-- **Aucune police distante** : les deux polices variables sont dans `src/assets/fonts/`
-  (53 Ko au total) et référencées depuis `src/styles/fonts.css`.
+- **Typographie système** : la direction A utilise les polices système (sans et monospace),
+  donc aucune police à télécharger. Les anciennes polices auto-hébergées restent dans
+  `src/assets/fonts/` pour référence.
+- **Aperçu social** : `public/og.png` (1200 × 630), généré depuis `design/social/og.html`.
+  Le rééditer dans `design/social/og.html` puis relancer Chrome headless sur
+  `--window-size=1200,630 --screenshot=public/og.png`.
+- **Coordonnées publiques** : le courriel, LinkedIn et GitHub sont centralisés dans
+  `src/lib/site.ts`, utilisé par la page d'accueil, l'en-tête, le pied de page et le JSON-LD.
+- **Métadonnées** : Open Graph/Twitter avec `og:url` et `og:image` absolus, JSON-LD `Person`,
+  `robots.txt` et `sitemap.xml` générés au build.
 - **Zéro JavaScript de framework** : seul un `IntersectionObserver` gère les apparitions
   au défilement, désactivé si l'utilisateur préfère réduire les animations.
-- **Accessibilité** : hiérarchie de titres respectée, contrastes vérifiés sur fond sombre,
-  liens focusables par défaut.
+- **Accessibilité** : hiérarchie de titres respectée, contrastes vérifiés sur fond clair,
+  anneau de focus visible sur les liens et boutons.

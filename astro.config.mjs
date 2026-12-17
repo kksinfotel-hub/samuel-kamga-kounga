@@ -9,7 +9,9 @@ import { defineConfig } from 'astro/config';
 //   et `BASE_PATH` permet de forcer la valeur en local.
 // ---------------------------------------------------------------------------
 const repoSlug = process.env.GITHUB_REPOSITORY ?? '';
-const [owner = 'kksinfotel-hub', repo = ''] = repoSlug.split('/');
+const [rawOwner, rawRepo] = repoSlug.split('/');
+const owner = rawOwner || 'kksinfotel-hub';
+const repo = rawRepo ?? '';
 const isUserSite = repo === '' || repo.endsWith('.github.io');
 
 const base = process.env.BASE_PATH ?? (isUserSite ? '/' : `/${repo}/`);
@@ -24,5 +26,14 @@ export default defineConfig({
   },
   devToolbar: {
     enabled: false,
+  },
+  vite: {
+    server: {
+      watch: {
+        // Les maquettes Design Studio et les captures ne sont pas servies par Astro ;
+        // les ignorer évite les erreurs de watcher pendant que le workbench écrit dedans.
+        ignored: ['**/design/**', '**/captures/**', '**/maquette/**', '**/maquette-2/**'],
+      },
+    },
   },
 });

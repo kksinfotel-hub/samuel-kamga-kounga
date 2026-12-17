@@ -1,20 +1,22 @@
 ---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { url } from '../lib/url';
+import { profile } from '../lib/site';
+
+const hasCv = existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
 ---
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href={url('/')}>
-      <b>Samuel Kamga Kounga<i>.</i></b>
-      <span>IA appliquée — Québec</span>
-    </a>
+    <a class="brand" href={url('/')}>{profile.name}<span>.</span></a>
 
     <nav class="nav" aria-label="Navigation principale">
-      <a href={url('/')}>Accueil</a>
       <a href={url('/#projets')}>Projets</a>
       <a href={url('/#accompagnement')}>Accompagnement</a>
       <a href={url('/#parcours')}>Parcours</a>
-      <a class="cv" href={url('cv.pdf')}>CV</a>
+      <a class="contact" href={url('/#contact')}>Contact</a>
+      {hasCv && <a class="cv" href={url('cv.pdf')}>CV</a>}
     </nav>
   </div>
 </header>
