@@ -1,5 +1,6 @@
 ---
 titre: 'Traitement et visualisation de données — 564 009 permis bruts'
+titre_accent: '564 009 permis bruts'
 categorie: 'ETL · Nettoyage · Tableau de bord'
 annee: '2025'
 ordre: 1

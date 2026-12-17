@@ -1,5 +1,6 @@
 ---
 titre: 'Savoir trouver des idées d’affaires — de la donnée publique au site chantierradar.ca'
+titre_accent: 'de la donnée publique au site chantierradar.ca'
 categorie: 'Idées d’affaires · SaaS · Mise en marché'
 annee: '2025'
 ordre: 2

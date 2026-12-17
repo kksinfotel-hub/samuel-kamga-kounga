@@ -1,5 +1,6 @@
 ---
 titre: Chaîne autonome de production vidéo en motion design par IA
+titre_accent: motion design par IA
 categorie: Pipeline IA · Motion design
 annee: '2025'
 ordre: 3

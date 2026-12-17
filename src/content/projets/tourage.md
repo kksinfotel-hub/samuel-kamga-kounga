@@ -1,5 +1,6 @@
 ---
 titre: Tourage — coût de revient et extraction de factures pour boulangeries
+titre_accent: coût de revient et extraction de factures pour boulangeries
 categorie: IA appliquée · SaaS
 annee: '2025'
 ordre: 2

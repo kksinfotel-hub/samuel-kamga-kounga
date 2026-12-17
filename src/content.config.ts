@@ -9,6 +9,8 @@ const projets = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projets' }),
   schema: z.object({
     titre: z.string(),
+    /** Partie du titre mise en accent (couleur secondaire) sur la page de l'étude. */
+    titre_accent: z.string().optional(),
     categorie: z.string(),
     annee: z.string(),
     ordre: z.number().default(99),

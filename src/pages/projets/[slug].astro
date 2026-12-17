@@ -19,6 +19,7 @@ const { projet } = Astro.props as { projet: any };
 const { Content } = await render(projet);
 const {
   titre,
+  titre_accent,
   categorie,
   annee,
   probleme,
@@ -34,6 +35,9 @@ const {
 type Image = { src: string; alt: string; legende?: string; barre?: string };
 
 const [principale, ...secondaires] = (images ?? []) as Image[];
+
+const accent = titre_accent && titre.includes(titre_accent) ? titre_accent : '';
+const [titreAvant, titreApres] = accent ? titre.split(accent) : [titre, ''];
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -91,7 +95,7 @@ if (secondaires.length > 0) {
 
       <header class="case-head">
         <span class="eyebrow">{categorie}</span>
-        <h1>{titre}</h1>
+        <h1>{titreAvant}{accent && <span class="hl">{accent}</span>}{titreApres}</h1>
 
         <dl class="case-meta">
           <div>
