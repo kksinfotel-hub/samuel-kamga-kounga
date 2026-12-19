@@ -1,6 +1,23 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const imageSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+  legende: z.string().optional(),
+  barre: z.string().optional(),
+});
+
+const videoSchema = z.object({
+  src: z.string(),
+  poster: z.string().optional(),
+  titre: z.string().optional(),
+  duree: z.string().optional(),
+  legende: z.string().optional(),
+  /** Format du lecteur : paysage (16:9) ou portrait (9:16). */
+  format: z.enum(['paysage', 'portrait']).default('paysage'),
+});
+
 /**
  * Chaque étude de cas = un fichier Markdown dans src/content/projets/.
  * Ajouter un projet revient à déposer un fichier avec ce frontmatter.
@@ -29,28 +46,16 @@ const projets = defineCollection({
      * `src` est un chemin relatif à public/ (ex. images/projets/mon-projet/01.jpg).
      * `barre` est le libellé de la barre de fenêtre (par défaut : le nom du fichier).
      */
-    images: z
-      .array(
-        z.object({
-          src: z.string(),
-          alt: z.string(),
-          legende: z.string().optional(),
-          barre: z.string().optional(),
-        })
-      )
-      .default([]),
+    images: z.array(imageSchema).default([]),
+    /** Galerie : visuels regroupés et insérés après la première section. */
+    galerie: z.array(imageSchema).default([]),
     /**
      * Film du projet, affiché sous la capture principale (lecteur natif).
      * `src` et `poster` sont relatifs à public/.
      */
-    video: z
-      .object({
-        src: z.string(),
-        poster: z.string().optional(),
-        duree: z.string().optional(),
-        legende: z.string().optional(),
-      })
-      .optional(),
+    video: videoSchema.optional(),
+    /** Plusieurs films : lecteurs côte à côte. `src` et `poster` sont relatifs à public/. */
+    videos: z.array(videoSchema).default([]),
   }),
 });
 

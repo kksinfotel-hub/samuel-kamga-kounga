@@ -78,6 +78,17 @@ images:
   - src: images/projets/mon-projet/02-tableau-de-bord.jpg
     alt: Seconde capture
     legende: 'Insérée au fil du texte.'
+videos:
+  - src: videos/mon-film.mp4
+    poster: images/projets/mon-projet/poster.jpg
+    titre: Mon film
+    duree: 85 s
+    format: paysage
+    legende: 'Film rendu par le studio.'
+galerie:
+  - src: images/projets/mon-projet/03-style.jpg
+    alt: Un autre style du studio
+    legende: 'Affiché dans le bloc galerie.'
 ---
 
 ## Le contexte
@@ -105,11 +116,23 @@ Dans **`public/images/projets/<nom-du-projet>/`** — par exemple
 
 - Le chemin dans le frontmatter est **relatif à `public/`** : `images/projets/tourage/01-accueil.jpg`.
 - La **première** image du tableau s'affiche sous l'encart d'impact.
-- Les **suivantes** sont insérées au fil du texte, après la première section.
+- Les **suivantes** sont insérées après la première section ; `galerie:` regroupe des visuels
+  dans un même bloc en deux colonnes.
 - Format conseillé : JPG, largeur 1600 px, qualité 82 (≈ 120–160 Ko par capture).
 - `barre` est facultatif : c'est le libellé de la barre de fenêtre. Par défaut, le nom du fichier.
 - La première image sert de couverture sur la carte de la page d'accueil ; les motifs SVG restent
   un repli pour un projet sans image.
+
+### Où déposer les vidéos
+
+Dans **`public/videos/`**, puis déclarer les films dans le frontmatter :
+
+- `videos:` affiche plusieurs lecteurs côte à côte (un paysage 16:9 et un portrait 9:16, par
+  exemple) ; `video:` reste disponible pour un lecteur unique.
+- Chaque entrée accepte `src`, `poster`, `titre`, `duree`, `legende` et `format`
+  (`paysage` ou `portrait`).
+- Prévoir un poster JPG par film et garder chaque MP4 sous 10 Mo : GitHub Pages plafonne
+  un fichier à 100 Mo.
 
 ---
 
@@ -144,7 +167,8 @@ Points à compléter avant publication :
       ni date de naissance, avec profil, expériences orientées résultats, compétences, formation et
       langues), puis déposer le PDF sous `public/cv.pdf`. Les liens CV des pages sont conditionnels :
       ils apparaîtront automatiquement dès que le fichier existera (aucun lien mort en attendant).
-- [ ] **Le lien du projet vidéo** : ajouter `lien: https://...` dans `src/content/projets/chaine-video-ia.md`.
+- [x] **La vidéo du projet** : les films sont dans `public/videos/` et déclarés dans `videos:`
+      de `src/content/projets/chaine-video-ia.md`.
 - [ ] **Les dates du parcours**, à ajuster si besoin.
 - [ ] **Les visuels des cartes** : la première image de chaque étude sert de couverture ; les motifs
       SVG de `src/components/ProjectVisual.astro` restent un repli pour les projets sans image.

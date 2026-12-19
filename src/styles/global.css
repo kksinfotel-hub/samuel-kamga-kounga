@@ -1024,6 +1024,58 @@ footer a:hover {
   letter-spacing: 0.02em;
 }
 
+/* ---------- films et galerie ---------- */
+.case-videos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 36px 0;
+}
+
+.case-videos .case-figure {
+  max-width: none;
+  margin: 0;
+}
+
+.case-videos .case-video {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.case-videos .case-figure--portrait .case-video {
+  aspect-ratio: 9 / 16;
+}
+
+.case-galerie {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin: 36px 0;
+}
+
+.case-galerie .case-figure {
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .case-videos {
+    grid-template-columns: 1fr;
+  }
+
+  .case-videos .case-figure--portrait {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .case-galerie {
+    grid-template-columns: 1fr;
+  }
+}
+
 .prose {
   max-width: 720px;
   margin-top: 48px;

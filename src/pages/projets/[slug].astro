@@ -29,12 +29,24 @@ const {
   role,
   lien,
   images,
+  galerie,
   video,
+  videos,
 } = projet.data;
 
 type Image = { src: string; alt: string; legende?: string; barre?: string };
+type Film = {
+  src: string;
+  poster?: string;
+  titre?: string;
+  duree?: string;
+  legende?: string;
+  format?: 'paysage' | 'portrait';
+};
 
 const [principale, ...secondaires] = (images ?? []) as Image[];
+const galerieImages = (galerie ?? []) as Image[];
+const films = ((videos?.length ? videos : video ? [video] : []) ?? []) as Film[];
 
 const accent = titre_accent && titre.includes(titre_accent) ? titre_accent : '';
 const [titreAvant, titreApres] = accent ? titre.split(accent) : [titre, ''];
@@ -68,16 +80,21 @@ function figureMarkup(img: Image): string {
  */
 let corpsHtml: string | null = null;
 
-if (secondaires.length > 0) {
+const galerieHtml =
+  galerieImages.length > 0
+    ? '<div class="case-galerie">' + galerieImages.map(figureMarkup).join('') + '</div>'
+    : '';
+const extrasHtml = secondaires.map(figureMarkup).join('') + galerieHtml;
+
+if (extrasHtml) {
   try {
     const container = await AstroContainer.create();
     const rendu = await container.renderToString(Content);
     const sections = rendu.split(/(?=<h2)/);
-    const bloc = secondaires.map(figureMarkup).join('');
     if (sections.length >= 3) {
-      sections.splice(2, 0, bloc);
+      sections.splice(2, 0, extrasHtml);
     } else {
-      sections.push(bloc);
+      sections.push(extrasHtml);
     }
     corpsHtml = sections.join('');
   } catch {
@@ -129,28 +146,44 @@ if (secondaires.length > 0) {
       {principale && <ProjectFigure {...principale} />}
 
       {
-        video && (
-          <figure class="case-figure">
-            <div class="window">
-              <div class="window-bar">
-                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="window-title">
-                  {video.src.split('/').pop()}{video.duree ? ` — ${video.duree}` : ''}
-                </span>
-              </div>
-              <video
-                class="case-video"
-                controls
-                playsinline
-                preload="metadata"
-                poster={video.poster ? url(video.poster) : undefined}
+        films.length > 0 && (
+          <div class="case-videos">
+            {films.map((film) => (
+              <figure
+                class:list={[
+                  'case-figure',
+                  { 'case-figure--portrait': film.format === 'portrait' },
+                ]}
               >
-                <source src={url(video.src)} type="video/mp4" />
-                Votre navigateur ne peut pas lire cette vidéo. <a href={url(video.src)}>La télécharger</a>.
-              </video>
-            </div>
-            {video.legende && <figcaption>{video.legende}</figcaption>}
-          </figure>
+                <div class="window">
+                  <div class="window-bar">
+                    <span class="window-dots" aria-hidden="true">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                    </span>
+                    <span class="window-title">
+                      {film.titre ?? film.src.split('/').pop()}
+                      {film.duree ? ` — ${film.duree}` : ''}
+                    </span>
+                  </div>
+                  <video
+                    class="case-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster={film.poster ? url(film.poster) : undefined}
+                    aria-label={film.titre ?? film.legende}
+                  >
+                    <source src={url(film.src)} type="video/mp4" />
+                    Votre navigateur ne peut pas lire cette vidéo.{' '}
+                    <a href={url(film.src)}>La télécharger</a>.
+                  </video>
+                </div>
+                {film.legende && <figcaption>{film.legende}</figcaption>}
+              </figure>
+            ))}
+          </div>
         )
       }
 
@@ -163,6 +196,15 @@ if (secondaires.length > 0) {
             {secondaires.map((img) => (
               <ProjectFigure {...img} />
             ))}
+            {
+              galerieImages.length > 0 && (
+                <div class="case-galerie">
+                  {galerieImages.map((img) => (
+                    <ProjectFigure {...img} />
+                  ))}
+                </div>
+              )
+            }
           </article>
         )
       }
