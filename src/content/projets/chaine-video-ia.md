@@ -19,8 +19,8 @@ tags:
 role: 'Écriture, réalisation et livraison'
 visuel: video
 images:
-  - src: images/projets/chaine-video-ia/06-backrooms.jpg
-    alt: 'Exemple de visuel de couverture : grand titre, motif de labyrinthe et monogramme KKS'
+  - src: images/projets/chaine-video-ia/08-banniere-v5.jpg
+    alt: 'Bannière de la vidéo « Un jeton à la fois » : grand titre, schéma et monogramme KKS sur fond sombre'
     legende: 'Un exemple de visuel de couverture fourni avec la vidéo.'
     barre: 'Visuel de couverture'
 videos:
