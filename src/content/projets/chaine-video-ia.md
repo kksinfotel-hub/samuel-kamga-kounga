@@ -24,12 +24,12 @@ images:
     legende: 'Un exemple de visuel de couverture fourni avec la vidéo.'
     barre: 'Visuel de couverture'
 videos:
-  - src: videos/un-jeton-a-la-fois.mp4
-    poster: images/projets/chaine-video-ia/01-or-noir.jpg
-    titre: 'Un jeton à la fois'
-    duree: '1 min 25'
+  - src: videos/thracian-essai.mp4
+    poster: images/projets/chaine-video-ia/09-thracian.jpg
+    titre: 'Thrace — carrefour des empires'
+    duree: '24 s'
     format: paysage
-    legende: 'Un concept abstrait — comment une IA prédit le mot suivant — expliqué simplement.'
+    legende: 'Un essai d’animation historique en anglais : personnages, carte réelle et narration rythmée.'
   - src: videos/le-cache-explique.mp4
     poster: images/projets/chaine-video-ia/02-cache-vertical.jpg
     titre: 'Le cache expliqué avec un frigo'
