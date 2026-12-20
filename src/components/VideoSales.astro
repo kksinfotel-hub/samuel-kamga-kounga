@@ -1,0 +1,187 @@
+---
+import ProjectFigure from './ProjectFigure.astro';
+import { url } from '../lib/url';
+import { profile } from '../lib/site';
+
+interface Image {
+  src: string;
+  alt: string;
+  legende?: string;
+  barre?: string;
+}
+
+interface Film {
+  src: string;
+  poster?: string;
+  titre?: string;
+  duree?: string;
+  legende?: string;
+  format?: 'paysage' | 'portrait';
+}
+
+interface Props {
+  categorie: string;
+  titreAvant: string;
+  accent?: string;
+  titreApres: string;
+  accroche?: string;
+  images?: Image[];
+  films?: Film[];
+  galerie?: Image[];
+}
+
+const {
+  categorie,
+  titreAvant,
+  accent,
+  titreApres,
+  accroche,
+  images = [],
+  films = [],
+  galerie = [],
+} = Astro.props;
+
+const [principale] = images;
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Projet de vidéo')}`;
+const aDesExemples = films.length > 0 || galerie.length > 0;
+
+const points = [
+  { titre: 'Sans tournage', texte: 'Aucune caméra, aucune équipe à coordonner.' },
+  { titre: 'Deux formats', texte: 'Horizontal pour le web, vertical pour les réseaux.' },
+  { titre: 'Prête à publier', texte: 'Voix, musique, sous-titres et visuel de couverture.' },
+  { titre: 'Un seul contact', texte: 'De l’écriture du script à la livraison finale.' },
+];
+---
+
+<main class="vente">
+  <div class="wrap">
+    <a class="back-link" href={url('/#projets')}>← Voir tous les projets</a>
+
+    <section class="vente-hero">
+      <div class="vente-hero-copy">
+        <span class="eyebrow">{categorie}</span>
+        <h1>{titreAvant}{accent && <span class="hl">{accent}</span>}{titreApres}</h1>
+        {accroche && <p class="lead">{accroche}</p>}
+
+        <p class="vente-dispo">
+          <span class="dot" aria-hidden="true"></span>
+          Disponible pour de nouveaux projets
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href={mailto}>Parler de votre projet</a>
+          {aDesExemples && <a class="btn btn-secondary" href="#exemples">Voir des exemples</a>}
+        </div>
+
+        <p class="vente-note">
+          Premier échange de 30 minutes, sans engagement · Réponse sous 48 h ouvrées.
+        </p>
+      </div>
+
+      {
+        principale && (
+          <div class="vente-hero-visual">
+            <ProjectFigure {...principale} prioritaire />
+          </div>
+        )
+      }
+    </section>
+
+    <ul class="vente-points" aria-label="Ce que comprend votre vidéo">
+      {points.map((point) => (
+        <li class="vente-point">
+          <b>{point.titre}</b>
+          <span>{point.texte}</span>
+        </li>
+      ))}
+    </ul>
+
+    {
+      aDesExemples && (
+        <section class="vente-exemples" id="exemples" aria-labelledby="exemples-titre">
+          <div class="sec-head">
+            <div>
+              <span class="eyebrow">Exemples</span>
+              <h2 id="exemples-titre">Des films faits pour être compris.</h2>
+            </div>
+            <p>
+              Trois films complets, une dizaine de vidéos courtes, quatre styles visuels. En voici
+              quelques exemples : regardez, et imaginez le vôtre.
+            </p>
+          </div>
+
+          {films.length > 0 && (
+            <div class="case-videos">
+              {films.map((film) => (
+                <figure
+                  class:list={[
+                    'case-figure',
+                    { 'case-figure--portrait': film.format === 'portrait' },
+                  ]}
+                >
+                  <div class="window">
+                    <div class="window-bar">
+                      <span class="window-dots" aria-hidden="true">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                      </span>
+                      <span class="window-title">
+                        {film.titre ?? film.src.split('/').pop()}
+                        {film.duree ? ` — ${film.duree}` : ''}
+                      </span>
+                    </div>
+                    <video
+                      class="case-video"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      poster={film.poster ? url(film.poster) : undefined}
+                      aria-label={film.titre ?? film.legende}
+                    >
+                      <source src={url(film.src)} type="video/mp4" />
+                      Votre navigateur ne peut pas lire cette vidéo.{' '}
+                      <a href={url(film.src)}>La télécharger</a>.
+                    </video>
+                  </div>
+                  {film.legende && <figcaption>{film.legende}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {galerie.length > 0 && (
+            <div class="case-galerie">
+              {galerie.map((img) => (
+                <ProjectFigure {...img} />
+              ))}
+            </div>
+          )}
+
+          <p class="vente-exemples-note">
+            Chaque film part d’un sujet réel. Le vôtre sera construit autour du message que vous
+            voulez faire passer.
+          </p>
+        </section>
+      )
+    }
+
+    <article class="prose vente-prose">
+      <slot />
+    </article>
+
+    <section class="case-cta vente-cta">
+      <span class="eyebrow">Prochaine étape</span>
+      <h2>Parlons de votre prochaine vidéo.</h2>
+      <p>
+        Racontez-moi votre sujet en quelques lignes. En 30 minutes, on clarifie le message, le
+        public et le format. Vous repartez avec une idée claire — sans engagement.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={mailto}>Discuter de votre projet</a>
+        <a class="btn btn-secondary" href={url('/#projets')}>Voir les autres projets</a>
+      </div>
+      <p class="vente-note">Réponse sous 48 h ouvrées.</p>
+    </section>
+  </div>
+</main>

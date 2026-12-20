@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { projet, index } = Astro.props;
-const { titre, categorie, probleme, resultat, tags, visuel, images } = projet.data;
+const { titre, categorie, probleme, resultat, tags, visuel, images, cta } = projet.data;
 const capture = images?.[0];
 const numero = String(index + 1).padStart(2, '0');
 ---
@@ -32,6 +32,6 @@ const numero = String(index + 1).padStart(2, '0');
     <p class="problem">{probleme}</p>
     <p class="result" set:html={resultat} />
     <div class="tags">{tags.map((tag) => <span>{tag}</span>)}</div>
-    <span class="project-link">Lire l’étude de cas <span aria-hidden="true">→</span></span>
+    <span class="project-link">{cta ?? 'Lire l’étude de cas'} <span aria-hidden="true">→</span></span>
   </div>
 </a>

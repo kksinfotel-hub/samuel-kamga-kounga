@@ -34,6 +34,12 @@ const projets = defineCollection({
     probleme: z.string(),
     resultat: z.string(),
     impact: z.string(),
+    /** Page de vente : remplace la mise en page d'étude de cas par une page commerciale. */
+    vente: z.boolean().default(false),
+    /** Accroche affichée sous le titre des pages de vente. */
+    accroche: z.string().optional(),
+    /** Libellé du lien de la carte projet (par défaut : « Lire l'étude de cas »). */
+    cta: z.string().optional(),
     tags: z.array(z.string()),
     role: z.string().default('Conception et développement'),
     lien: z.string().url().optional(),

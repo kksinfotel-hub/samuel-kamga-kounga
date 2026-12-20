@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ProjectFigure from '../../components/ProjectFigure.astro';
+import VideoSales from '../../components/VideoSales.astro';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -25,6 +26,8 @@ const {
   probleme,
   resultat,
   impact,
+  vente,
+  accroche,
   tags,
   role,
   lien,
@@ -86,7 +89,7 @@ const galerieHtml =
     : '';
 const extrasHtml = secondaires.map(figureMarkup).join('') + galerieHtml;
 
-if (extrasHtml) {
+if (!vente && extrasHtml) {
   try {
     const container = await AstroContainer.create();
     const rendu = await container.renderToString(Content);
@@ -106,6 +109,24 @@ if (extrasHtml) {
 <Base title={`${titre} — Samuel Kamga Kounga`} description={probleme}>
   <Header />
 
+  {
+    vente && (
+      <VideoSales
+        categorie={categorie}
+        titreAvant={titreAvant}
+        accent={accent}
+        titreApres={titreApres}
+        accroche={accroche}
+        images={images}
+        films={films}
+        galerie={galerieImages}
+      >
+        <Content />
+      </VideoSales>
+    )
+  }
+
+  {!vente && (
   <main class="case">
     <div class="wrap">
       <a class="back-link" href={url('/#projets')}>← Toutes les études de cas</a>
@@ -228,6 +249,7 @@ if (extrasHtml) {
       </div>
     </div>
   </main>
+  )}
 
   <Footer />
 </Base>

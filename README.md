@@ -134,6 +134,12 @@ Dans **`public/videos/`**, puis déclarer les films dans le frontmatter :
 - Prévoir un poster JPG par film et garder chaque MP4 sous 10 Mo : GitHub Pages plafonne
   un fichier à 100 Mo.
 
+### Transformer une page en page de vente
+
+Ajouter `vente: true` dans le frontmatter remplace la mise en page d'étude de cas par une page
+de vente : titre, `accroche`, points clés, exemples (vidéos et galerie), corps Markdown, puis
+appel à l'action. `cta` personnalise le libellé du lien de la carte sur l'accueil.
+
 ---
 
 ## Publier sur GitHub Pages

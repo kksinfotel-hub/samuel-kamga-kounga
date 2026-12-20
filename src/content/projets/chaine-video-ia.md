@@ -1,104 +1,127 @@
 ---
-titre: Studio autonome de production vidéo en motion design par IA
-titre_accent: motion design par IA
-categorie: Pipeline IA · Motion design
+titre: 'Vos idées, en vidéo. Prêtes à publier'
+titre_accent: 'Prêtes à publier'
+categorie: 'Production vidéo · Motion design'
 annee: '2026'
 ordre: 3
-probleme: 'Produire des films de motion design cohérents, au rythme d’une publication, sans tournage ni équipe de montage — et avec une qualité audio mesurée, pas supposée.'
-resultat: '<b>3 films</b> (7 min 59 s), <b>171 sous-titres</b>, <b>−14,1 LUFS</b> mesurés, <b>60/60 contrôles</b> verts — puis <b>4 grammaires visuelles</b> en horizontal et en vertical.'
-impact: 'La vidéo cesse d’être un projet : c’est un rendu reproductible et contrôlé. On modifie le script ou le design system, on relance, on obtient une version cohérente.'
+vente: true
+accroche: 'Racontez-moi votre sujet. Je le transforme en vidéo claire, vivante et prête à publier — sans tournage, sans studio, sans équipe à gérer.'
+probleme: 'Vous avez l’expertise. Il vous manque la vidéo qui la rend visible.'
+resultat: '<b>Un film prêt à diffuser</b> — horizontal et vertical, avec voix, musique, sous-titres et visuel de couverture.'
+impact: 'Un seul interlocuteur, du script à la livraison — et une version à jour quand votre offre évolue.'
+cta: 'Découvrir l’offre vidéo'
 tags:
-  - LLM
-  - Design System
-  - Remotion
-  - SVG
-  - FFmpeg
-  - Automatisation
-role: Conception du studio, des design systems et du pipeline de contrôle
+  - Vidéo explicative
+  - Sans tournage
+  - Horizontal + vertical
+  - Sous-titres
+  - Prêt à publier
+role: 'Écriture, réalisation et livraison'
 visuel: video
 images:
   - src: images/projets/chaine-video-ia/06-backrooms.jpg
-    alt: 'Bannière du film « Backrooms — 15 milliards de vues » en DS V10 Or Noir : titre en capitales, grand motif et monogramme KKS'
-    legende: 'Bannière du film « Backrooms — 15 milliards de vues » (DS V10 Or Noir) : un format long de 9 minutes.'
-    barre: backrooms · 1920 × 1080
+    alt: 'Exemple de visuel de couverture : grand titre, motif de labyrinthe et monogramme KKS'
+    legende: 'Un exemple de visuel de couverture fourni avec la vidéo.'
+    barre: 'Visuel de couverture'
 videos:
   - src: videos/un-jeton-a-la-fois.mp4
     poster: images/projets/chaine-video-ia/01-or-noir.jpg
-    titre: Un jeton à la fois
-    duree: 85 s
+    titre: 'Un jeton à la fois'
+    duree: '1 min 25'
     format: paysage
-    legende: 'DS V10 Or Noir, 16:9 — comment une IA prédit le mot suivant.'
+    legende: 'Un concept abstrait — comment une IA prédit le mot suivant — expliqué simplement.'
   - src: videos/le-cache-explique.mp4
     poster: images/projets/chaine-video-ia/02-cache-vertical.jpg
-    titre: Le cache expliqué avec un frigo
-    duree: 74 s
+    titre: 'Le cache expliqué avec un frigo'
+    duree: '1 min 14'
     format: portrait
-    legende: 'Tableau dense V7, vertical 9:16 — le cache expliqué avec un frigo.'
+    legende: 'La même exigence de clarté, pensée pour le mobile : une idée par écran.'
 galerie:
   - src: images/projets/chaine-video-ia/03-tableau-dense.jpg
-    alt: 'Planche du tableau dense V7 « Le certificat automatique » : papier quadrillé, titre en deux couleurs, icônes SVG et stylet'
-    legende: 'V7 — tableau dense : 40 éléments sur la planche P01, stylet unique, format YouTube 1920 × 1080.'
-    barre: le-certificat-automatique · V7
+    alt: 'Exemple de vidéo en style éditorial : titre, schéma et icônes sur un fond quadrillé'
+    legende: 'Un style éditorial dense, pour les sujets qui demandent de la précision.'
+    barre: 'Exemple — style éditorial'
   - src: images/projets/chaine-video-ia/04-tableau-blanc.jpg
-    alt: 'Planche du tableau blanc V6 « L’épargne qui pousse toute seule » : main dessinée, icônes et sous-titres'
-    legende: 'V6 — tableau blanc : main CC0, objets SVG, sous-titres calibrés, mode voix seule.'
-    barre: l-epargne-qui-pousse-toute-seule · V6
+    alt: 'Exemple de vidéo en style tableau blanc : dessin au trait, chiffres et sous-titres'
+    legende: 'Un style tableau blanc, idéal pour la formation et les explications pas à pas.'
+    barre: 'Exemple — tableau blanc'
   - src: images/projets/chaine-video-ia/05-comparaison.jpg
-    alt: 'Comparaison côte à côte du même film en DS V5 Éditorial et en DS V10 Or Noir'
-    legende: 'Le même film, la même voix, la même musique : deux design systems, V1 à gauche, V2 à droite.'
-    barre: comparaison-v1-v2
+    alt: 'Comparaison de deux univers visuels pour un même film : bleu nuit et noir et or'
+    legende: 'Un même film, deux univers : on choisit celui qui vous ressemble.'
+    barre: 'Deux directions visuelles'
   - src: images/projets/chaine-video-ia/07-cache-vertical.jpg
-    alt: 'Frame verticale de « Le cache expliqué avec un frigo » (V7) : « La réponse reste à portée »'
-    legende: 'V7 — tableau dense en 9:16 : stylet unique, icônes SVG originales, grille de papier.'
-    barre: le-cache-explique · 1080 × 1920
+    alt: 'Exemple de vidéo verticale : un schéma simple et un texte lisible sur mobile'
+    legende: 'Le vertical pensé dès le départ — pas un simple recadrage.'
+    barre: 'Exemple — format vertical'
 ---
 
-Trois films explicatifs, **6 à 8 minutes au total**, en **9 jours**, sans tournage et sans équipe de montage. Une production classique suppose un cadreur, un monteur et un ingénieur du son. Ici, il n’y avait personne — donc la production devait être un programme.
+## Vous avez le sujet. Il vous manque la vidéo.
 
-Ce programme est devenu un studio : un ensemble de pipelines qui écrivent, animent, doublent, mixent et contrôlent chaque film. Un plan n’est pas une image filmée, c’est une composition.
+Vous savez expliquer ce que vous faites. Le transformer en vidéo demande tout le reste : un script, des visuels, une voix, un montage, des sous-titres et des déclinaisons. Beaucoup de temps, beaucoup d’allers-retours — et souvent, aucune vidéo.
 
-## Ce que le studio produit
+Pendant ce temps, votre expertise reste invisible.
 
-**Trois films** pédagogiques — *Qui je suis*, *Comment je crée*, *L’eau potable* — **7 min 59 s** au total, **171 lignes de sous-titres**, **60/60 contrôles G6–G9 verts**. Puis une série de pilotes courts, dans quatre grammaires visuelles :
+C’est exactement le problème que je résous. Vous me confiez un sujet ; je vous rends un film clair, vivant et prêt à publier.
 
-- **Or Noir** (DS V10) : grille sombre, grand titre, accent doré, données et schémas animés ;
-- **Éditorial** (DS V5) : fond bleu nuit, titres en capitales, cartes et scores ;
-- **Tableau blanc** (V6) : main dessinée, objets vectoriels, sous-titres calibrés, mode voix seule ;
-- **Tableau dense** (V7) : papier quadrillé, stylet unique, icônes SVG originales, du vertical 9:16 au YouTube 16:9.
+## Ce que je prends en charge
 
-Le studio produit aussi ses **bannières de partage** — un titre, un grand motif, le monogramme KKS — et le dernier film, *Backrooms*, tient **9 minutes** sur **7 planches**, pour **42 étiquettes**.
+**Vous n’avez pas besoin de savoir faire une vidéo.** Vous avez besoin de savoir de quoi vous parlez — c’est votre métier. Le mien consiste à transformer ce savoir en images, en mots et en rythme.
 
-## Le studio
+- **Le script.** Je structure votre sujet, je l’écris et je vous le fais valider avant de produire. Vous n’avez pas à partir d’une page blanche.
+- **La voix et la musique.** Une narration claire, une musique qui soutient le propos, un son propre.
+- **L’animation.** Des visuels, des schémas et des textes animés pour rendre les idées concrètes — jamais des effets pour les effets.
+- **Les sous-titres.** Pour que votre vidéo reste lisible sans le son, sur mobile comme sur les réseaux.
+- **Deux formats.** Une version horizontale pour votre site, YouTube ou LinkedIn ; une version verticale pour les réseaux. Chacune est pensée pour son écran, pas simplement recadrée.
+- **Le visuel de couverture.** Une miniature prête à publier, avec votre titre, votre promesse et votre identité.
+- **La mise à jour.** Votre offre change ? On met le film à jour au lieu de tout refaire.
 
-Le studio tient dans une architecture en quatre briques.
+## Pour qui ?
 
-- **Un contrat de marque.** Le DS V10 Or Noir fixe ce qui est permis : palette, typographie, grille, taille des titres, format des étiquettes. Un plan ne décide pas de son apparence : il hérite du système. Les contraventions — image générée, effet sonore, marque sur chaque plan — sont interdites par le contrat et contrôlées par les scripts.
-- **Quatre pipelines, quatre grammaires.** Le pipeline V4 compose dans Remotion ; V5 produit l’éditorial et l’Or Noir ; V6 le tableau blanc ; V7 le tableau dense. Chacun part d’un brief et d’un script, et rend un film horizontal ou vertical, avec sa bannière.
-- **Une usine.** Un assistant choisit le pipeline selon le besoin, pose les questions de cadrage et enregistre un `brief.json` ; un adaptateur transforme brief + script en spécification `film.json` ; l’enchaînement garde un journal et sait reprendre une production interrompue. L’usine est couverte par 16 tests.
-- **Un contrôle mesuré.** Chaque film passe par une boucle critique : capture, mesure, note sur cinq axes, verdict. Un plan doit atteindre **8/10** ; au-delà de trois itérations, on garde la meilleure version et la limite s’écrit. Les défauts objectifs sont des portes G0 à G9, pas des opinions.
+Pour les experts, formateurs, consultants et entreprises qui ont quelque chose à expliquer — et qui veulent que ce soit compris.
 
-## Le contrôle, ou pourquoi ça tient
+- Vous avez un service ou un produit difficile à expliquer.
+- Vous voulez former vos équipes ou vos clients sans répéter sans cesse la même chose.
+- Vous voulez alimenter vos réseaux sans y passer vos semaines.
+- Vous avez déjà un article, une offre ou une formation, et vous voulez les transformer en vidéo.
 
-Le contrôle qualité est la partie la plus coûteuse — et la plus rentable. Sur huit minutes de vidéo, une erreur ne se voit pas à l’œil : un sous-titre décalé d’un dixième de seconde, un pic audio hors cible, une image figée. Alors le studio mesure tout ce qu’il livre :
+## Comment ça se passe
 
-- **Image** : les coupes franches sont mesurées sur le master, avec un seuil de zéro ; le mouvement est contrôlé plan par plan.
-- **Son** : la voix fixe le temps (un plan = voix + 0,6 s) ; le mixage vise −14 LUFS ; mesuré à **−14,1 LUFS**, avec une crête vraie sous **−3,2 dBTP** ; le ducking sous la voix est mesuré entre **18 et 22 dB** ; aucun effet sonore. Un mix hors cible fait échouer le contrôle.
-- **Marque** : le monogramme KKS n’apparaît que sur la carte finale, la bannière et l’avatar. Un script le vérifie.
-- **Sous-titres** : découpés à 63 caractères au plus, leur alignement est vérifié par reconnaissance vocale (whisper.cpp).
+1. **On se parle 30 minutes.** Vous m’expliquez le sujet, l’objectif et le public. Je vous dis si la vidéo est le bon format — et à quoi elle devrait ressembler.
+2. **Je vous propose un cadre clair.** Ce que vous recevez, en combien de temps, à quel prix. Vous décidez sans pression.
+3. **J’écris le script.** Vous le relisez, vous le validez. Rien ne part en production avant votre accord.
+4. **Je produis.** Voix, animation, musique, sous-titres, formats. Vous suivez l’avancement et vous validez le résultat.
+5. **Vous publiez.** Vous recevez les fichiers prêts à diffuser, dans les formats choisis, avec leur visuel de couverture.
 
-Les trois films V9 passent **60/60 contrôles G6–G9**. Les pilotes V4 à V7 valident le reste de la chaîne ; la mesure du mouvement G7 y reste ouverte et je ne les compte pas comme livrés. C’est une limite assumée, pas un angle mort.
+## Pourquoi me confier votre vidéo
 
-## Le résultat
+- **Un seul interlocuteur.** Pas d’agence, pas de sous-traitants, pas de coordinateur : vous parlez à la personne qui conçoit et qui livre.
+- **Le message avant les effets.** Je commence par une question simple : que doit retenir votre spectateur ? Chaque plan sert cette réponse.
+- **La vitesse de l’IA, la rigueur du contenu.** L’IA m’aide à structurer, illustrer et décliner plus vite. Elle ne décide pas de ce que vous voulez dire et ne remplace pas votre expertise : vous gardez la validation finale.
+- **Un rendu qui ne vous coûte pas votre semaine.** Pas de tournage à organiser, pas d’équipe à réunir, pas de logiciel à apprendre. Vous apportez le sujet, je m’occupe du reste.
+- **Des vidéos qui restent utiles.** Pensées pour être publiées, comprises et réutilisées — pas pour dormir dans un dossier.
 
-- **3 films livrés**, **7 min 59 s**, **37 plans**, **171 lignes de sous-titres**.
-- **−14,1 LUFS**, crête vraie **≤ −3,2 dBTP** : la cible de diffusion est tenue sur les trois masters.
-- **60/60 contrôles G6–G9 verts**, **0 coupe franche**.
-- **4 grammaires visuelles**, du 16:9 1280 × 720 au vertical 1080 × 1920, et jusqu’à 1440 × 2560.
-- **Un film de 9 minutes** (*Backrooms*) et une dizaine de pilotes courts, de 67 à 90 s.
-- Une usine couverte par **16 tests**, avec reprise et journal de production.
+## Questions fréquentes
 
-## Ce que ça change
+### Je n’ai pas de script. C’est un problème ?
 
-Le studio déplace le coût : une vidéo n’est plus un projet qu’on recommence, c’est un rendu qu’on rejoue. On modifie le script ou le design system, on relance, on obtient une nouvelle version cohérente. Sur du contenu pédagogique qui doit être mis à jour régulièrement, la différence n’est pas cosmétique — c’est ce qui rend la mise à jour économique.
+Non. C’est même le principe. Vous m’expliquez votre sujet en quelques lignes ; je le structure et je le rédige. Vous validez le message, pas la technique.
 
-Et la promesse est concrète : une identité constante d’un film à l’autre, des coûts de production qui ne dépendent plus d’une équipe, et une qualité qu’on peut vérifier chiffre en main — loudness, crêtes, sous-titres, coupes — au lieu de la croire sur parole.
+### Faut-il prévoir un tournage ?
+
+Non. Votre vidéo est entièrement construite à partir de votre sujet : animation, typographie, illustrations et voix. Aucune caméra, aucun studio, aucune logistique.
+
+### Combien de temps prend une vidéo ?
+
+Cela dépend de la durée, du nombre de formats et des allers-retours. Le calendrier est fixé dans la proposition, avant le démarrage, et vous savez toujours où on en est.
+
+### Combien ça coûte ?
+
+Le prix dépend de la durée de la vidéo, des formats souhaités et du niveau d’accompagnement. Chaque projet fait l’objet d’une proposition claire avant de commencer : ce qui est livré, en combien de temps et à quel prix.
+
+### Est-ce que je peux garder mon univers ?
+
+Oui. On choisit ensemble le style visuel — sombre et éditorial, tableau blanc, ou plus léger — et je respecte votre identité (couleurs, ton, logo). Si vous n’avez pas encore de charte, je propose une direction cohérente.
+
+### Et si je veux modifier ma vidéo plus tard ?
+
+C’est prévu. On corrige ce qui a changé (un chiffre, une offre, un exemple) et je vous renvoie une nouvelle version, sans repartir de zéro.

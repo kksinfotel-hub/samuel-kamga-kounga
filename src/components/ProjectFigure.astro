@@ -7,9 +7,11 @@ interface Props {
   legende?: string;
   /** Libellé affiché dans la barre de la fenêtre. Par défaut : le nom du fichier. */
   barre?: string;
+  /** Image visible dès le chargement (héros, couverture). */
+  prioritaire?: boolean;
 }
 
-const { src, alt, legende, barre } = Astro.props;
+const { src, alt, legende, barre, prioritaire = false } = Astro.props;
 const href = url(src);
 const etiquette = barre ?? src.split('/').pop() ?? '';
 ---
@@ -20,7 +22,13 @@ const etiquette = barre ?? src.split('/').pop() ?? '';
       <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="window-title">{etiquette}</span>
     </div>
-    <img src={href} alt={alt} loading="lazy" decoding="async" />
+    <img
+      src={href}
+      alt={alt}
+      loading={prioritaire ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={prioritaire ? 'high' : undefined}
+    />
   </div>
   {legende && <figcaption>{legende}</figcaption>}
 </figure>
