@@ -19,10 +19,10 @@ tags:
 role: 'Écriture, réalisation et livraison'
 visuel: video
 images:
-  - src: images/projets/chaine-video-ia/08-banniere-v5.jpg
-    alt: 'Bannière de la vidéo « Un jeton à la fois » : grand titre, schéma et monogramme KKS sur fond sombre'
-    legende: 'Un exemple de visuel de couverture fourni avec la vidéo.'
-    barre: 'Visuel de couverture'
+  - src: images/projets/chaine-video-ia/10-milliseconde.jpg
+    alt: 'L’Anatomie d’une milliseconde — carton final « Précision absolue » sur fond sombre'
+    legende: 'L’Anatomie d’une milliseconde — un film d’animation de 25 secondes, en cinq tableaux.'
+    barre: 'L’Anatomie d’une milliseconde'
 videos:
   - src: videos/anatomie-dune-milliseconde.mp4
     poster: images/projets/chaine-video-ia/10-milliseconde.jpg
@@ -31,18 +31,6 @@ videos:
     format: paysage
     vedette: true
     legende: 'Un film d’animation de 25 secondes, en cinq tableaux : de l’impulsion à la précision.'
-  - src: videos/thracian-essai.mp4
-    poster: images/projets/chaine-video-ia/09-thracian.jpg
-    titre: 'Thrace — carrefour des empires'
-    duree: '24 s'
-    format: paysage
-    legende: 'Un essai d’animation historique en anglais : personnages, carte réelle et narration rythmée.'
-  - src: videos/le-cache-explique.mp4
-    poster: images/projets/chaine-video-ia/02-cache-vertical.jpg
-    titre: 'Le cache expliqué avec un frigo'
-    duree: '1 min 14'
-    format: portrait
-    legende: 'La même exigence de clarté, pensée pour le mobile : une idée par écran.'
 galerie:
   - src: images/projets/chaine-video-ia/03-tableau-dense.jpg
     alt: 'Exemple de vidéo en style éditorial : titre, schéma et icônes sur un fond quadrillé'
