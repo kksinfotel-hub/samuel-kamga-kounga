@@ -14,6 +14,8 @@ const videoSchema = z.object({
   titre: z.string().optional(),
   duree: z.string().optional(),
   legende: z.string().optional(),
+  /** Film mis en avant en tête de la section Exemples (page de vente). */
+  vedette: z.boolean().default(false),
   /** Format du lecteur : paysage (16:9) ou portrait (9:16). */
   format: z.enum(['paysage', 'portrait']).default('paysage'),
 });

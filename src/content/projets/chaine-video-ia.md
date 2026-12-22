@@ -24,6 +24,13 @@ images:
     legende: 'Un exemple de visuel de couverture fourni avec la vidéo.'
     barre: 'Visuel de couverture'
 videos:
+  - src: videos/anatomie-dune-milliseconde.mp4
+    poster: images/projets/chaine-video-ia/10-milliseconde.jpg
+    titre: 'L’Anatomie d’une milliseconde'
+    duree: '25 s'
+    format: paysage
+    vedette: true
+    legende: 'Un film d’animation de 25 secondes, en cinq tableaux : de l’impulsion à la précision.'
   - src: videos/thracian-essai.mp4
     poster: images/projets/chaine-video-ia/09-thracian.jpg
     titre: 'Thrace — carrefour des empires'

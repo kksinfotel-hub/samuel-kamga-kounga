@@ -16,6 +16,7 @@ interface Film {
   titre?: string;
   duree?: string;
   legende?: string;
+  vedette?: boolean;
   format?: 'paysage' | 'portrait';
 }
 
@@ -44,6 +45,8 @@ const {
 const [principale] = images;
 const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Projet de vidéo')}`;
 const aDesExemples = films.length > 0 || galerie.length > 0;
+const vedette = films.find((film) => film.vedette) ?? films[0];
+const autresFilms = vedette ? films.filter((film) => film !== vedette) : [];
 
 const points = [
   { titre: 'Sans tournage', texte: 'Aucune caméra, aucune équipe à coordonner.' },
@@ -105,14 +108,51 @@ const points = [
               <h2 id="exemples-titre">Des films faits pour être compris.</h2>
             </div>
             <p>
-              Trois films complets, une dizaine de vidéos courtes, quatre styles visuels. En voici
-              quelques exemples : regardez, et imaginez le vôtre.
+              Trois films complets, une dizaine de vidéos courtes, plusieurs styles visuels. En
+              voici quelques exemples : regardez, et imaginez le vôtre.
             </p>
           </div>
 
-          {films.length > 0 && (
+          {vedette && (
+            <figure
+              class:list={[
+                'case-figure',
+                'vente-video-vedette',
+                { 'case-figure--portrait': vedette.format === 'portrait' },
+              ]}
+            >
+              <div class="window">
+                <div class="window-bar">
+                  <span class="window-dots" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </span>
+                  <span class="window-title">
+                    {vedette.titre ?? vedette.src.split('/').pop()}
+                    {vedette.duree ? ` — ${vedette.duree}` : ''}
+                  </span>
+                </div>
+                <video
+                  class="case-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster={vedette.poster ? url(vedette.poster) : undefined}
+                  aria-label={vedette.titre ?? vedette.legende}
+                >
+                  <source src={url(vedette.src)} type="video/mp4" />
+                  Votre navigateur ne peut pas lire cette vidéo.{' '}
+                  <a href={url(vedette.src)}>La télécharger</a>.
+                </video>
+              </div>
+              {vedette.legende && <figcaption>{vedette.legende}</figcaption>}
+            </figure>
+          )}
+
+          {autresFilms.length > 0 && (
             <div class="case-videos">
-              {films.map((film) => (
+              {autresFilms.map((film) => (
                 <figure
                   class:list={[
                     'case-figure',

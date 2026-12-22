@@ -1266,6 +1266,16 @@ footer a:hover {
   margin-top: clamp(52px, 7vw, 88px);
 }
 
+.vente-video-vedette {
+  max-width: 1000px;
+  margin: 36px 0 0;
+}
+
+.vente-video-vedette .case-video {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .vente-exemples-note {
   max-width: 60ch;
   margin-top: 4px;
