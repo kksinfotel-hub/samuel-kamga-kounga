@@ -31,23 +31,6 @@ videos:
     format: paysage
     vedette: true
     legende: 'Un film d’animation de 25 secondes, en cinq tableaux : de l’impulsion à la précision.'
-galerie:
-  - src: images/projets/chaine-video-ia/03-tableau-dense.jpg
-    alt: 'Exemple de vidéo en style éditorial : titre, schéma et icônes sur un fond quadrillé'
-    legende: 'Un style éditorial dense, pour les sujets qui demandent de la précision.'
-    barre: 'Exemple — style éditorial'
-  - src: images/projets/chaine-video-ia/04-tableau-blanc.jpg
-    alt: 'Exemple de vidéo en style tableau blanc : dessin au trait, chiffres et sous-titres'
-    legende: 'Un style tableau blanc, idéal pour la formation et les explications pas à pas.'
-    barre: 'Exemple — tableau blanc'
-  - src: images/projets/chaine-video-ia/05-comparaison.jpg
-    alt: 'Comparaison de deux univers visuels pour un même film : bleu nuit et noir et or'
-    legende: 'Un même film, deux univers : on choisit celui qui vous ressemble.'
-    barre: 'Deux directions visuelles'
-  - src: images/projets/chaine-video-ia/07-cache-vertical.jpg
-    alt: 'Exemple de vidéo verticale : un schéma simple et un texte lisible sur mobile'
-    legende: 'Le vertical pensé dès le départ — pas un simple recadrage.'
-    barre: 'Exemple — format vertical'
 ---
 
 ## Vous avez le sujet. Il vous manque la vidéo.
