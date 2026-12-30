@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib/url';
+import { profile } from '../lib/site';
+import { offres } from '../lib/offres';
+
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Demande d’offre')}`;
+---
+
+<Base
+  title="Offres — Samuel Kamga Kounga"
+  description="Cinq offres claires pour un projet d’IA ou de vidéo : Diagnostic express dès 750 $, Audit & cadrage dès 2 000 $, Prototype & validation dès 4 000 $, Déploiement & transfert dès 6 000 $, Vidéo IA dès 1 500 $. Livrables, délais et conditions affichés."
+>
+  <Header />
+
+  <main class="offres-page">
+    <div class="wrap">
+      <header class="offres-head">
+        <span class="eyebrow">Offres</span>
+        <h1>Cinq offres, <span class="hl">un seul interlocuteur.</span></h1>
+        <p class="lead">
+          Du diagnostic au déploiement, chaque offre a un livrable, un délai et un prix de
+          départ. Vous savez ce que vous recevez, en combien de temps et combien ça coûte —
+          avant de commencer.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={mailto}>Discuter d’un projet</a>
+          <a class="btn btn-secondary" href="#offres">Voir les offres</a>
+        </div>
+      </header>
+
+      <section class="offers" id="offres" aria-label="Les cinq offres">
+        {
+          offres.map((offre) => (
+            <article class="offer" data-reveal>
+              <span class="offer-num">{offre.num}</span>
+              <h3>{offre.titre}</h3>
+              <p>{offre.texte}</p>
+              <ul>
+                {offre.livrables.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="offer-meta">
+                <span class="offer-delai">{offre.delai}</span>
+                <span class="offer-prix">
+                  <small>À partir de</small>
+                  <b>{offre.prix}</b>
+                </span>
+              </div>
+              {offre.lien && (
+                <a class="offer-lien" href={url(offre.lien)}>
+                  Voir l’offre vidéo <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </section>
+
+      <section class="offres-conditions panel" data-reveal>
+        <span class="eyebrow">Conditions</span>
+        <h2>Des règles simples, écrites avant de commencer.</h2>
+        <ul>
+          <li>
+            <b>Paiement&nbsp;:</b> 50 % à la signature, 50 % à la livraison — ou 100 % du diagnostic
+            avant de commencer.
+          </li>
+          <li><b>Délai de paiement&nbsp;:</b> 15 jours.</li>
+          <li><b>Devis valable 30 jours.</b></li>
+          <li>
+            <b>Propriété intellectuelle</b> transférée au paiement complet.
+          </li>
+          <li>
+            <b>Prix en dollars canadiens</b>, taxes applicables en sus.
+          </li>
+        </ul>
+        <p class="offres-note">
+          Les prix « à partir de » correspondent au périmètre décrit ci-dessus. Chaque mandat
+          fait l’objet d’un devis écrit avant le démarrage.
+        </p>
+      </section>
+
+      <section class="case-cta" data-reveal>
+        <span class="eyebrow">Prochaine étape</span>
+        <h2>Parlons de votre projet.</h2>
+        <p>
+          Un problème, un besoin, une échéance ? Racontez-le en trois lignes. En 30 minutes, on
+          clarifie le besoin et on choisit l’offre adaptée — sans engagement.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={mailto}>Écrire un courriel</a>
+          <a class="btn btn-secondary" href={url('/#projets')}>Voir les études de cas</a>
+        </div>
+        <p class="vente-note">Réponse sous 48 h ouvrées.</p>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .offres-page {
+    padding: clamp(32px, 5vw, 56px) 0 clamp(48px, 6vw, 72px);
+  }
+
+  .offres-head {
+    max-width: 800px;
+  }
+
+  .offres-head h1 {
+    max-width: 16ch;
+    margin-top: 18px;
+    font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .offres-head .lead {
+    max-width: 58ch;
+  }
+
+  .offers {
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  .offer-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .offer-delai {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .offer-prix {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+  }
+
+  .offer-prix small {
+    color: var(--color-muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .offer p {
+    max-width: 65ch;
+  }
+
+  .offer-prix b {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .offer-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    margin-top: 10px;
+    padding: 4px 0;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .offer-lien:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .offres-conditions {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding: clamp(26px, 4vw, 44px);
+  }
+
+  .offres-conditions h2 {
+    margin-top: 16px;
+  }
+
+  .offres-conditions ul {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .offres-conditions li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .offres-conditions li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  .offres-conditions li b {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .offres-note {
+    max-width: 70ch;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+</style>

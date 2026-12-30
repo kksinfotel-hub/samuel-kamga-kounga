@@ -90,11 +90,11 @@ Non. Votre vidéo est entièrement construite à partir de votre sujet : animati
 
 ### Combien de temps prend une vidéo ?
 
-Cela dépend de la durée, du nombre de formats et des allers-retours. Le calendrier est fixé dans la proposition, avant le démarrage, et vous savez toujours où on en est.
+Pour un film de 30 à 60 secondes, comptez 1 à 2 semaines. Au-delà, cela dépend de la durée, du nombre de formats et des allers-retours : le calendrier est fixé dans la proposition, avant le démarrage, et vous savez toujours où on en est.
 
 ### Combien ça coûte ?
 
-Le prix dépend de la durée de la vidéo, des formats souhaités et du niveau d’accompagnement. Chaque projet fait l’objet d’une proposition claire avant de commencer : ce qui est livré, en combien de temps et à quel prix.
+**À partir de 1 500 $** pour un film de 30 à 60 secondes : script, voix, animation, sous-titres, une version horizontale et une version verticale, un style visuel et deux séries de révisions. Le prix exact dépend de la durée, des formats et du niveau d’accompagnement ; il est fixé dans la proposition avant le démarrage.
 
 ### Est-ce que je peux garder mon univers ?
 

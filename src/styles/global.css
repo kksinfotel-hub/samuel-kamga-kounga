@@ -394,6 +394,16 @@ h2 {
   line-height: 1.5;
 }
 
+.panel-note a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.panel-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- métriques ---------- */
 .metrics {
   display: grid;
@@ -1221,6 +1231,28 @@ footer a:hover {
   color: var(--color-muted);
   font-size: 13px;
   line-height: 1.5;
+}
+
+.vente-tarif {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vente-tarif b {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .vente-hero-visual .case-figure {
