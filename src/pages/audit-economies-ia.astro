@@ -1,0 +1,342 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib/url';
+import { profile } from '../lib/site';
+
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Audit d’économies IA : demande de rendez-vous')}`;
+const offrePdf = url('audit-economies-ia.pdf');
+---
+
+<Base
+  title="Audit d’économies IA | Samuel Kamga Kounga"
+  description="Audit d’économies IA pour PME québécoises. Trente minutes sans frais, un mini-rapport de deux pages et trois économies chiffrées. Mise en œuvre à 25 % des économies documentées sur 12 mois."
+>
+  <Header />
+
+  <main class="audit-page">
+    <section class="wrap hero audit-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Offre pour PME québécoises</p>
+        <h1>Audit d’<span class="hl">économies</span> IA</h1>
+        <p class="lead">
+          En 30 minutes, je regarde vos logiciels, vos tâches répétitives et vos coûts. Vous
+          recevez un mini-rapport de deux pages avec trois économies chiffrées, classées par
+          priorité.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href={mailto}>Réserver 30 minutes</a>
+          <a class="btn btn-secondary" href={offrePdf} target="_blank" rel="noopener">
+            Télécharger l’offre (PDF)
+          </a>
+        </div>
+
+        <p class="vente-note">Audit sans frais. Réponse sous 48 h ouvrées.</p>
+      </div>
+
+      <aside class="panel hero-panel" aria-label="L’audit en bref">
+        <span class="eyebrow">En bref</span>
+        <div class="audit-numbers">
+          <div>
+            <b>30 min</b>
+            <span>Échange sans frais</span>
+          </div>
+          <div>
+            <b>2 pages</b>
+            <span>Mini-rapport</span>
+          </div>
+          <div>
+            <b>25 %</b>
+            <span>Des économies documentées, sur 12 mois</span>
+          </div>
+        </div>
+        <p class="panel-note">
+          Minimum de 500 $ par mois ou forfait de cadrage de 750 $ pour la mise en œuvre.
+          Mandat écrit avant de commencer.
+        </p>
+      </aside>
+    </section>
+
+    <section class="wrap section" id="constat">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">Constat</span>
+          <h2>Où l’argent se perd dans une PME.</h2>
+        </div>
+        <p>
+          Les économies sont rarement dans un grand projet. Elles se trouvent dans ce que
+          l’équipe refait chaque semaine, dans les abonnements oubliés et dans les informations
+          que personne ne recoupe.
+        </p>
+      </div>
+
+      <ul class="audit-points" data-reveal>
+        <li>Les abonnements en double, inutilisés ou trop chers.</li>
+        <li>Les tâches reprises chaque semaine : devis, factures, relances, saisie.</li>
+        <li>Les informations recopiées d’un outil à l’autre.</li>
+        <li>Le coût réel d’une erreur et le temps perdu à la corriger.</li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="offre">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="eyebrow">L’offre en deux temps</span>
+          <h2>L’audit est sans frais. La suite se décide avec les chiffres.</h2>
+        </div>
+        <p>
+          Vous pouvez repartir avec le mini-rapport et vous arrêter là. Si une piste vous
+          intéresse, on fixe un mandat à partir des économies documentées.
+        </p>
+      </div>
+
+      <div class="audit-steps">
+        <article class="offer audit-step" data-reveal>
+          <span class="offer-num">01</span>
+          <h3>Audit d’économies</h3>
+          <p class="audit-price">30 minutes, sans frais</p>
+          <p>
+            On fait le tour de vos outils, de vos tâches et de vos coûts. Vous recevez un
+            mini-rapport de deux pages : constat, trois économies chiffrées et classées par
+            priorité, effort de mise en œuvre, délai et prochaine étape.
+          </p>
+          <p class="audit-note">
+            Sans engagement. Vous ne signez rien pour recevoir l’audit.
+          </p>
+        </article>
+
+        <article class="offer audit-step audit-step--accent" data-reveal>
+          <span class="offer-num">02</span>
+          <h3>Mise en œuvre</h3>
+          <p class="audit-price">25 % des économies documentées sur 12 mois</p>
+          <p>
+            On choisit une automatisation simple et mesurable. On la déploie, on mesure, puis on
+            élargit si les chiffres le confirment.
+          </p>
+          <p class="audit-note">
+            Minimum de 500 $ par mois ou forfait de cadrage de 750 $. Frais en dollars
+            canadiens, taxes applicables en sus. Mandat écrit avant de commencer.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="details">
+      <div class="audit-details">
+        <article class="panel audit-detail" data-reveal>
+          <span class="eyebrow">Pour qui</span>
+          <h3>Les PME qui ont des tâches à reprendre.</h3>
+          <p>
+            PME québécoises de 10 à 50 salariés, avec 3 à 10 outils logiciels et une tâche
+            répétitive claire : devis, factures, relances, tableaux Excel ou saisie.
+          </p>
+          <p>
+            Les boulangeries, la construction, la comptabilité, l’immobilier et la logistique
+            sont les premiers secteurs visés.
+          </p>
+        </article>
+
+        <article class="panel audit-detail" data-reveal>
+          <span class="eyebrow">La mesure</span>
+          <h3>Les économies sont comptées, pas promises.</h3>
+          <p>
+            Une base de référence est signée avant le début du mandat. La méthode de calcul est
+            écrite dans le contrat et validée chaque trimestre.
+          </p>
+          <p>
+            Les montants du mini-rapport sont des estimations. Ils sont confirmés par la base de
+            référence. Accès aux données en lecture seule, confidentialité et conformité à la
+            Loi 25.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact">
+      <div class="case-cta audit-cta" data-reveal>
+        <span class="eyebrow">Prochaine étape</span>
+        <h2>Parlons de votre PME.</h2>
+        <p>
+          Un échange de 30 minutes, sans engagement. Je vous dirai si un audit d’économies a du
+          sens pour votre entreprise, et ce que je regarderais en premier.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={mailto}>Réserver 30 minutes</a>
+          <a class="btn btn-secondary" href={offrePdf} target="_blank" rel="noopener">
+            Télécharger l’offre (PDF)
+          </a>
+        </div>
+        <p class="vente-note">
+          Samuel Kamga Kounga, consultant en intelligence artificielle à Québec. J’ai dirigé
+          une usine de recyclage de plastiques de 20 personnes et conçu Tourage et Chantier
+          Radar.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .audit-page {
+    padding-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .audit-hero .lead {
+    max-width: 56ch;
+  }
+
+  .audit-hero .actions {
+    margin-top: 30px;
+  }
+
+  .audit-numbers {
+    display: grid;
+    gap: 0;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .audit-numbers > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .audit-numbers > div:first-child {
+    padding-top: 0;
+  }
+
+  .audit-numbers > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .audit-numbers b {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .audit-numbers span {
+    max-width: 21ch;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .audit-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+    list-style: none;
+  }
+
+  .audit-points li {
+    position: relative;
+    padding: 20px 0 20px 22px;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .audit-points li::before {
+    content: '';
+    position: absolute;
+    top: 1.45em;
+    left: 0;
+    width: 10px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  .audit-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .audit-step h3 {
+    margin-top: 14px;
+  }
+
+  .audit-step .audit-price {
+    margin-top: 7px;
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .audit-step .audit-note {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .audit-step--accent {
+    border-color: rgba(15, 143, 142, 0.35);
+    background: var(--color-accent-soft);
+  }
+
+  .audit-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .audit-detail {
+    padding: clamp(24px, 3vw, 34px);
+  }
+
+  .audit-detail h3 {
+    margin: 16px 0 0;
+    color: var(--color-text);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .audit-detail p {
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .audit-cta {
+    margin-top: 0;
+  }
+
+  @media (max-width: 940px) {
+    .audit-points,
+    .audit-steps,
+    .audit-details {
+      grid-template-columns: 1fr;
+    }
+
+    .audit-points {
+      gap: 0;
+    }
+  }
+</style>

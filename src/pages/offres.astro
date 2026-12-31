@@ -7,11 +7,12 @@ import { profile } from '../lib/site';
 import { offres } from '../lib/offres';
 
 const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Demande d’offre')}`;
+const auditPdf = url('audit-economies-ia.pdf');
 ---
 
 <Base
   title="Offres — Samuel Kamga Kounga"
-  description="Cinq offres claires pour un projet d’IA ou de vidéo : Diagnostic express dès 750 $, Audit & cadrage dès 2 000 $, Prototype & validation dès 4 000 $, Déploiement & transfert dès 6 000 $, Vidéo IA dès 1 500 $. Livrables, délais et conditions affichés."
+  description="Cinq offres d’IA et de vidéo à prix fixe : Diagnostic express dès 750 $, Audit & cadrage dès 2 000 $, Prototype, Déploiement et Vidéo IA. À part, l’audit d’économies IA commence par 30 minutes sans frais."
 >
   <Header />
 
@@ -61,7 +62,7 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Demande d�
       </section>
 
       <section class="offres-conditions panel" data-reveal>
-        <span class="eyebrow">Conditions</span>
+        <span class="eyebrow">Conditions des cinq offres</span>
         <h2>Des règles simples, écrites avant de commencer.</h2>
         <ul>
           <li>
@@ -81,6 +82,28 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Demande d�
           Les prix « à partir de » correspondent au périmètre décrit ci-dessus. Chaque mandat
           fait l’objet d’un devis écrit avant le démarrage.
         </p>
+      </section>
+
+      <section class="audit-promo panel" id="audit-economies" data-reveal>
+        <div class="audit-promo-copy">
+          <span class="eyebrow">Offre à part</span>
+          <h2>Audit d’économies IA</h2>
+          <p>
+            Vous voulez surtout réduire vos coûts? L’audit d’économies IA regarde vos outils,
+            vos tâches répétitives et vos abonnements. En 30 minutes, vous repartez avec trois
+            économies chiffrées. Si vous décidez de les corriger, la mise en œuvre est
+            rémunérée à 25 % des économies documentées sur 12 mois.
+          </p>
+        </div>
+        <div class="audit-promo-cta">
+          <div class="actions">
+            <a class="btn btn-primary" href={url('/audit-economies-ia/')}>Découvrir l’audit</a>
+            <a class="btn btn-secondary" href={auditPdf} target="_blank" rel="noopener">
+              Télécharger l’offre (PDF)
+            </a>
+          </div>
+          <p class="vente-note">Audit sans frais. Sans engagement.</p>
+        </div>
       </section>
 
       <section class="case-cta" data-reveal>
@@ -189,6 +212,45 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Demande d�
     text-underline-offset: 3px;
   }
 
+  .audit-promo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) auto;
+    gap: 32px;
+    align-items: center;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding: clamp(26px, 4vw, 44px);
+  }
+
+  .audit-promo h2 {
+    margin-top: 16px;
+  }
+
+  .audit-promo-copy p {
+    max-width: 64ch;
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .audit-promo-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .audit-promo-cta .actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+  }
+
+  .audit-promo-cta .vente-note {
+    margin-top: 0;
+    text-align: right;
+  }
+
   .offres-conditions {
     margin-top: clamp(40px, 5vw, 64px);
     padding: clamp(26px, 4vw, 44px);
@@ -234,5 +296,23 @@ const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Demande d�
     color: var(--color-muted);
     font-size: 13px;
     line-height: 1.6;
+  }
+
+  @media (max-width: 940px) {
+    .audit-promo {
+      grid-template-columns: 1fr;
+    }
+
+    .audit-promo-cta {
+      align-items: flex-start;
+    }
+
+    .audit-promo-cta .actions {
+      flex-direction: row;
+    }
+
+    .audit-promo-cta .vente-note {
+      text-align: left;
+    }
   }
 </style>

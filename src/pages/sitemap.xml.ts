@@ -7,7 +7,12 @@ const fallbackSite = 'https://kksinfotel-hub.github.io';
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL(fallbackSite);
   const projets = await getCollection('projets');
-  const paths = ['/', '/offres/', ...projets.map((projet) => `/projets/${projet.id}/`)];
+  const paths = [
+    '/',
+    '/offres/',
+    '/audit-economies-ia/',
+    ...projets.map((projet) => `/projets/${projet.id}/`),
+  ];
 
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
